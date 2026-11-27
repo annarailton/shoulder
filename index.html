@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f8f2" />
+    <title>Shoulder atlas · Right upper limb</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="mast">
+      <div class="brand">
+        <span class="brandmark" data-icon="layers"></span>Shoulder atlas
+      </div>
+      <button id="credits" class="text-button">
+        <span data-icon="info"></span>Model &amp; sources
+      </button>
+    </header>
+    <main>
+      <aside id="library" aria-label="Structure library">
+        <div class="library-top">
+          <div class="row">
+            <h2>Structures</h2>
+            <span id="total" class="count"></span
+            ><button
+              id="drawer-close"
+              class="icon mobile"
+              aria-label="Close structures"
+              data-icon="close"
+            ></button>
+          </div>
+          <label class="search"
+            ><span data-icon="search"></span
+            ><input
+              id="search"
+              type="search"
+              aria-label="Search English or Latin structure names"
+              placeholder="Search English or Latin…"
+          /></label>
+          <div class="tabs">
+            <button id="all" aria-pressed="true">All structures</button
+            ><button id="hidden" aria-pressed="false">
+              Hidden <span id="hidden-count">0</span>
+            </button>
+          </div>
+        </div>
+        <nav id="tree" aria-label="Anatomical structures"></nav>
+      </aside>
+      <section class="stage" aria-label="Interactive 3D model">
+        <div id="viewport"></div>
+        <div class="stage-head">
+          <div>
+            <h1>Right upper limb</h1>
+            <div class="view-label">
+              <span class="live-dot"></span
+              ><span id="view-name">Anterior oblique view</span>
+            </div>
+          </div>
+          <button id="drawer-open" class="chip mobile">
+            <span data-icon="list"></span>Structures
+          </button>
+        </div>
+        <div class="camera-bar" aria-label="Camera controls">
+          <button
+            class="icon"
+            id="zoom-in"
+            aria-label="Zoom in"
+            title="Zoom in"
+            data-icon="plus"
+          ></button>
+          <button
+            class="icon"
+            id="zoom-out"
+            aria-label="Zoom out"
+            title="Zoom out"
+            data-icon="minus"
+          ></button>
+          <button
+            class="icon"
+            id="home"
+            aria-label="Reset shoulder view"
+            title="Reset shoulder view"
+            data-icon="home"
+          ></button>
+        </div>
+        <div class="stage-bottom">
+          <div class="presets" aria-label="Anatomical views">
+            <button data-view="front">Front</button
+            ><button data-view="back">Back</button
+            ><button data-view="side">Side</button
+            ><button data-view="full">Full limb</button>
+          </div>
+          <span class="help"
+            >Drag to rotate · Scroll to zoom · Right-drag to pan</span
+          >
+        </div>
+        <article id="detail" hidden aria-label="Selected structure"></article>
+        <div id="loading" role="status">Loading anatomy…</div>
+      </section>
+    </main>
+    <dialog id="sources">
+      <div class="row">
+        <h2>Model &amp; sources</h2>
+        <button
+          id="dismiss"
+          class="icon"
+          aria-label="Close sources"
+          data-icon="close"
+        ></button>
+      </div>
+      <p id="model-credit"></p>
+      <p>
+        This edition selects shoulder, chest and upper-limb structures, groups
+        related parts and applies the atlas tissue colours. The adapted model is
+        available under
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+          >CC BY-SA 4.0</a
+        >.
+      </p>
+      <p>
+        <a href="https://anatomytool.org/open3dmodel"
+          >AnatomyTOOL Open3DModel</a
+        >
+        ·
+        <a href="https://ana3d.app/en/atlas/o3d-upper-limb/"
+          >Ana3D source atlas</a
+        >
+      </p>
+      <h3>Study notes</h3>
+      <p>
+        English and Latin labels include descriptive translations for atlas
+        subdivisions. Functions and attachments are summarised for study.
+      </p>
+      <p>
+        <a href="https://fipat.library.dal.ca/ta2/">Terminologia Anatomica</a> ·
+        <a
+          href="https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs"
+          >OpenStax upper-limb anatomy</a
+        >
+      </p>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,2137 @@
+{
+  "layers": [
+    {
+      "id": "bones",
+      "name": "Bones",
+      "color": "#E3DAC9",
+      "file": "bones.glb"
+    },
+    {
+      "id": "cartilages",
+      "name": "Cartilage & discs",
+      "color": "#9FC6D8",
+      "file": "cartilages.glb"
+    },
+    {
+      "id": "joints-ligaments",
+      "name": "Capsules & ligaments",
+      "color": "#C9D3A3",
+      "file": "joints-ligaments.glb"
+    },
+    {
+      "id": "muscles",
+      "name": "Muscles",
+      "color": "#B5544B",
+      "file": "muscles.glb"
+    },
+    {
+      "id": "tendons-fascia",
+      "name": "Tendons",
+      "color": "#D9B98A",
+      "file": "tendons-fascia.glb"
+    },
+    {
+      "id": "bursae",
+      "name": "Bursae & sheath",
+      "color": "#8FB8A0",
+      "file": "bursae.glb"
+    }
+  ],
+  "entries": [
+    {
+      "id": "1st_metacarpal_bone.r",
+      "layer": "bones",
+      "name": "Metacarpal 1 · thumb",
+      "latin": "Os metacarpi I",
+      "action": "Forms a strut of the palm and supports the knuckle of the thumb.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "2nd_metacarpal_bone.r",
+      "layer": "bones",
+      "name": "Metacarpal 2 · index finger",
+      "latin": "Os metacarpi II",
+      "action": "Forms a strut of the palm and supports the knuckle of the index finger.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "3rd_metacarpal_bone.r",
+      "layer": "bones",
+      "name": "Metacarpal 3 · middle finger",
+      "latin": "Os metacarpi III",
+      "action": "Forms a strut of the palm and supports the knuckle of the middle finger.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "4th_metacarpal_bone.r",
+      "layer": "bones",
+      "name": "Metacarpal 4 · ring finger",
+      "latin": "Os metacarpi IV",
+      "action": "Forms a strut of the palm and supports the knuckle of the ring finger.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "5th_metacarpal_bone.r",
+      "layer": "bones",
+      "name": "Metacarpal 5 · little finger",
+      "latin": "Os metacarpi V",
+      "action": "Forms a strut of the palm and supports the knuckle of the little finger.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Atlas__C1_-6c45f9d2",
+      "layer": "bones",
+      "name": "Atlas · C1",
+      "latin": "Atlas",
+      "action": "Supports the skull and allows the head to nod.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Axis__C2_-fc1edcb8",
+      "layer": "bones",
+      "name": "Axis · C2",
+      "latin": "Axis",
+      "action": "Its dens provides a pivot for turning the head.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Body_of_sternum",
+      "layer": "bones",
+      "name": "Body of sternum",
+      "latin": "Corpus sterni",
+      "action": "Forms the central breastbone and supports the costal cartilages.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Capitate.r",
+      "layer": "bones",
+      "name": "Capitate",
+      "latin": "Os capitatum",
+      "action": "A wrist bone that helps the carpal rows transfer load and move together.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Cervical_vertebra__C3_-50f1fb35",
+      "layer": "bones",
+      "name": "Cervical vertebra C3",
+      "latin": "Vertebra cervicalis III",
+      "action": "Supports the neck and protects the spinal cord.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Cervical_vertebra__C4_-df9f1330",
+      "layer": "bones",
+      "name": "Cervical vertebra C4",
+      "latin": "Vertebra cervicalis IV",
+      "action": "Supports the neck and protects the spinal cord.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Cervical_vertebra__C5_-2d48d43d",
+      "layer": "bones",
+      "name": "Cervical vertebra C5",
+      "latin": "Vertebra cervicalis V",
+      "action": "Supports the neck and protects the spinal cord.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Cervical_vertebra__C6_-01112cd4",
+      "layer": "bones",
+      "name": "Cervical vertebra C6",
+      "latin": "Vertebra cervicalis VI",
+      "action": "Supports the neck and protects the spinal cord.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Cervical_vertebra__C7_-02a44bf8",
+      "layer": "bones",
+      "name": "Cervical vertebra C7",
+      "latin": "Vertebra cervicalis VII",
+      "action": "Supports the neck and protects the spinal cord.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Clavicle.r",
+      "layer": "bones",
+      "name": "Clavicle",
+      "latin": "Clavicula",
+      "action": "Braces the shoulder away from the chest and transfers forces from the arm towards the sternum.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Distal_phalanx_of_1st_finger.r",
+      "layer": "bones",
+      "name": "Thumb · distal phalanx",
+      "latin": "Phalanx distalis digiti I manus",
+      "action": "A segment of the thumb that acts as a lever during grasp and release.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Distal_phalanx_of_2d_finger.r",
+      "layer": "bones",
+      "name": "Index finger · distal phalanx",
+      "latin": "Phalanx distalis digiti II manus",
+      "action": "A segment of the index finger that acts as a lever during grasp and release.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Distal_phalanx_of_3d_finger.r",
+      "layer": "bones",
+      "name": "Middle finger · distal phalanx",
+      "latin": "Phalanx distalis digiti III manus",
+      "action": "A segment of the middle finger that acts as a lever during grasp and release.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Distal_phalanx_of_4th_finger.r",
+      "layer": "bones",
+      "name": "Ring finger · distal phalanx",
+      "latin": "Phalanx distalis digiti IV manus",
+      "action": "A segment of the ring finger that acts as a lever during grasp and release.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Distal_phalanx_of_5th_finger.r",
+      "layer": "bones",
+      "name": "Little finger · distal phalanx",
+      "latin": "Phalanx distalis digiti V manus",
+      "action": "A segment of the little finger that acts as a lever during grasp and release.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Hamate.r",
+      "layer": "bones",
+      "name": "Hamate",
+      "latin": "Os hamatum",
+      "action": "A wrist bone that helps the carpal rows transfer load and move together.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Humerus.r",
+      "layer": "bones",
+      "name": "Humerus",
+      "latin": "Humerus",
+      "action": "Forms the ball of the shoulder and the upper side of the elbow, acting as a lever for the arm muscles.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Lunate_bone.r",
+      "layer": "bones",
+      "name": "Lunate",
+      "latin": "Os lunatum",
+      "action": "A wrist bone that helps the carpal rows transfer load and move together.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Manubrium_of_sternum",
+      "layer": "bones",
+      "name": "Manubrium",
+      "latin": "Manubrium sterni",
+      "action": "Connects the clavicles and upper ribs to the sternum.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Middle_phalanx_of_2d_finger.r",
+      "layer": "bones",
+      "name": "Index finger · middle phalanx",
+      "latin": "Phalanx media digiti II manus",
+      "action": "A segment of the index finger that acts as a lever during grasp and release.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Middle_phalanx_of_3rd_finger.r",
+      "layer": "bones",
+      "name": "Middle finger · middle phalanx",
+      "latin": "Phalanx media digiti III manus",
+      "action": "A segment of the middle finger that acts as a lever during grasp and release.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Middle_phalanx_of_4th_finger.r",
+      "layer": "bones",
+      "name": "Ring finger · middle phalanx",
+      "latin": "Phalanx media digiti IV manus",
+      "action": "A segment of the ring finger that acts as a lever during grasp and release.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Middle_phalanx_of_5th_finger.r",
+      "layer": "bones",
+      "name": "Little finger · middle phalanx",
+      "latin": "Phalanx media digiti V manus",
+      "action": "A segment of the little finger that acts as a lever during grasp and release.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Pisiform.r",
+      "layer": "bones",
+      "name": "Pisiform",
+      "latin": "Os pisiforme",
+      "action": "A small bone in the flexor carpi ulnaris tendon that increases its leverage.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Proximal_phalanx_of_1st_finger.r",
+      "layer": "bones",
+      "name": "Thumb · proximal phalanx",
+      "latin": "Phalanx proximalis digiti I manus",
+      "action": "A segment of the thumb that acts as a lever during grasp and release.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Proximal_phalanx_of_2d_finger.r",
+      "layer": "bones",
+      "name": "Index finger · proximal phalanx",
+      "latin": "Phalanx proximalis digiti II manus",
+      "action": "A segment of the index finger that acts as a lever during grasp and release.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Proximal_phalanx_of_3rd_finger.r",
+      "layer": "bones",
+      "name": "Middle finger · proximal phalanx",
+      "latin": "Phalanx proximalis digiti III manus",
+      "action": "A segment of the middle finger that acts as a lever during grasp and release.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Proximal_phalanx_of_4th_finger.r",
+      "layer": "bones",
+      "name": "Ring finger · proximal phalanx",
+      "latin": "Phalanx proximalis digiti IV manus",
+      "action": "A segment of the ring finger that acts as a lever during grasp and release.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Proximal_phalanx_of_5th_finger.r",
+      "layer": "bones",
+      "name": "Little finger · proximal phalanx",
+      "latin": "Phalanx proximalis digiti V manus",
+      "action": "A segment of the little finger that acts as a lever during grasp and release.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Radius.r",
+      "layer": "bones",
+      "name": "Radius",
+      "latin": "Radius",
+      "action": "Rotates around the ulna to turn the palm and transfers loads from the wrist towards the elbow.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Rib__1st_.r-fdcd64d3",
+      "layer": "bones",
+      "name": "Rib 1",
+      "latin": "Costa I",
+      "action": "Forms part of the right chest wall and moves with breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Rib__2nd_.r-eb0dc805",
+      "layer": "bones",
+      "name": "Rib 2",
+      "latin": "Costa II",
+      "action": "Forms part of the right chest wall and moves with breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Rib__3rd_.r-9585804c",
+      "layer": "bones",
+      "name": "Rib 3",
+      "latin": "Costa III",
+      "action": "Forms part of the right chest wall and moves with breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Rib__4th_.r-6796a10c",
+      "layer": "bones",
+      "name": "Rib 4",
+      "latin": "Costa IV",
+      "action": "Forms part of the right chest wall and moves with breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Rib__5th_.r-487c9577",
+      "layer": "bones",
+      "name": "Rib 5",
+      "latin": "Costa V",
+      "action": "Forms part of the right chest wall and moves with breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Rib__6th_.r-5cbd43f5",
+      "layer": "bones",
+      "name": "Rib 6",
+      "latin": "Costa VI",
+      "action": "Forms part of the right chest wall and moves with breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Rib__7th_.r-bcdd641c",
+      "layer": "bones",
+      "name": "Rib 7",
+      "latin": "Costa VII",
+      "action": "Forms part of the right chest wall and moves with breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Rib__8th_.r-1eba44cd",
+      "layer": "bones",
+      "name": "Rib 8",
+      "latin": "Costa VIII",
+      "action": "Forms part of the right chest wall and moves with breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Rib__9th_.r-ed8aeef1",
+      "layer": "bones",
+      "name": "Rib 9",
+      "latin": "Costa IX",
+      "action": "Forms part of the right chest wall and moves with breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Rib__10th_.r-6c367603",
+      "layer": "bones",
+      "name": "Rib 10",
+      "latin": "Costa X",
+      "action": "Forms part of the right chest wall and moves with breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Rib__11th_.r-666a2595",
+      "layer": "bones",
+      "name": "Rib 11",
+      "latin": "Costa XI",
+      "action": "Forms part of the right chest wall and moves with breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Rib__12th_.r-b09098fb",
+      "layer": "bones",
+      "name": "Rib 12",
+      "latin": "Costa XII",
+      "action": "Forms part of the right chest wall and moves with breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Scaphoid.r",
+      "layer": "bones",
+      "name": "Scaphoid",
+      "latin": "Os scaphoideum",
+      "action": "A wrist bone that helps the carpal rows transfer load and move together.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Scapula.r.",
+      "layer": "bones",
+      "name": "Scapula",
+      "latin": "Scapula",
+      "action": "Carries the shoulder socket and moves over the rib cage to orient the arm.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Sesamoid_bones_of_hand.r",
+      "layer": "bones",
+      "name": "Hand sesamoid bones",
+      "latin": "Ossa sesamoidea manus",
+      "action": "Small bones in tendons that protect them and improve leverage.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Thoracic_vertebra__T1_-829714c3",
+      "layer": "bones",
+      "name": "Thoracic vertebra T1",
+      "latin": "Vertebra thoracica I",
+      "action": "Supports the trunk, protects the spinal cord and articulates with the ribs.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Thoracic_vertebra__T2_-0ce838a0",
+      "layer": "bones",
+      "name": "Thoracic vertebra T2",
+      "latin": "Vertebra thoracica II",
+      "action": "Supports the trunk, protects the spinal cord and articulates with the ribs.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Thoracic_vertebra__T3_-21470e61",
+      "layer": "bones",
+      "name": "Thoracic vertebra T3",
+      "latin": "Vertebra thoracica III",
+      "action": "Supports the trunk, protects the spinal cord and articulates with the ribs.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Thoracic_vertebra__T4_-300035e6",
+      "layer": "bones",
+      "name": "Thoracic vertebra T4",
+      "latin": "Vertebra thoracica IV",
+      "action": "Supports the trunk, protects the spinal cord and articulates with the ribs.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Thoracic_vertebra__T5_-83b5d43b",
+      "layer": "bones",
+      "name": "Thoracic vertebra T5",
+      "latin": "Vertebra thoracica V",
+      "action": "Supports the trunk, protects the spinal cord and articulates with the ribs.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Thoracic_vertebra__T6_-8006683a",
+      "layer": "bones",
+      "name": "Thoracic vertebra T6",
+      "latin": "Vertebra thoracica VI",
+      "action": "Supports the trunk, protects the spinal cord and articulates with the ribs.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Thoracic_vertebra__T7_-a193dd4f",
+      "layer": "bones",
+      "name": "Thoracic vertebra T7",
+      "latin": "Vertebra thoracica VII",
+      "action": "Supports the trunk, protects the spinal cord and articulates with the ribs.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Thoracic_vertebra__T8_-52609bcc",
+      "layer": "bones",
+      "name": "Thoracic vertebra T8",
+      "latin": "Vertebra thoracica VIII",
+      "action": "Supports the trunk, protects the spinal cord and articulates with the ribs.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Thoracic_vertebra__T9_-e439edfa",
+      "layer": "bones",
+      "name": "Thoracic vertebra T9",
+      "latin": "Vertebra thoracica IX",
+      "action": "Supports the trunk, protects the spinal cord and articulates with the ribs.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Thoracic_vertebra__T10_-20f4df15",
+      "layer": "bones",
+      "name": "Thoracic vertebra T10",
+      "latin": "Vertebra thoracica X",
+      "action": "Supports the trunk, protects the spinal cord and articulates with the ribs.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Thoracic_vertebra__T11_-4c4c8d1d",
+      "layer": "bones",
+      "name": "Thoracic vertebra T11",
+      "latin": "Vertebra thoracica XI",
+      "action": "Supports the trunk, protects the spinal cord and articulates with the ribs.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Thoracic_vertebra__T12_-2d57335b",
+      "layer": "bones",
+      "name": "Thoracic vertebra T12",
+      "latin": "Vertebra thoracica XII",
+      "action": "Supports the trunk, protects the spinal cord and articulates with the ribs.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Trapezium.r",
+      "layer": "bones",
+      "name": "Trapezium",
+      "latin": "Os trapezium",
+      "action": "A wrist bone that helps the carpal rows transfer load and move together.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Trapezoid.r",
+      "layer": "bones",
+      "name": "Trapezoid",
+      "latin": "Os trapezoideum",
+      "action": "A wrist bone that helps the carpal rows transfer load and move together.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Triquetrum.r",
+      "layer": "bones",
+      "name": "Triquetrum",
+      "latin": "Os triquetrum",
+      "action": "A wrist bone that helps the carpal rows transfer load and move together.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Ulna.r",
+      "layer": "bones",
+      "name": "Ulna",
+      "latin": "Ulna",
+      "action": "Forms the main elbow hinge. Its olecranon gives the triceps leverage.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "1st_rib_art_cart_of_head.r",
+      "layer": "cartilages",
+      "name": "Rib 1 · head cartilage",
+      "latin": "Cartilago articularis capitis costae I",
+      "action": "Provides a smooth bearing where the rib head meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "1st_rib_art_cart_of_tubercle.r",
+      "layer": "cartilages",
+      "name": "Rib 1 · tubercle cartilage",
+      "latin": "Cartilago articularis tuberculi costae I",
+      "action": "Provides a smooth bearing where the rib tubercle meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "2nd_rib_art_cart_of_head.r",
+      "layer": "cartilages",
+      "name": "Rib 2 · head cartilage",
+      "latin": "Cartilago articularis capitis costae II",
+      "action": "Provides a smooth bearing where the rib head meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "2nd_rib_art_cart_of_tubercle.r",
+      "layer": "cartilages",
+      "name": "Rib 2 · tubercle cartilage",
+      "latin": "Cartilago articularis tuberculi costae II",
+      "action": "Provides a smooth bearing where the rib tubercle meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "3rd_rib_art_cart_of_head.r",
+      "layer": "cartilages",
+      "name": "Rib 3 · head cartilage",
+      "latin": "Cartilago articularis capitis costae III",
+      "action": "Provides a smooth bearing where the rib head meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "3rd_rib_art_cart_of_tubercle.r",
+      "layer": "cartilages",
+      "name": "Rib 3 · tubercle cartilage",
+      "latin": "Cartilago articularis tuberculi costae III",
+      "action": "Provides a smooth bearing where the rib tubercle meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "4th_rib_art_cart_of_head.r",
+      "layer": "cartilages",
+      "name": "Rib 4 · head cartilage",
+      "latin": "Cartilago articularis capitis costae IV",
+      "action": "Provides a smooth bearing where the rib head meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "4th_rib_art_cart_of_tubercle.r",
+      "layer": "cartilages",
+      "name": "Rib 4 · tubercle cartilage",
+      "latin": "Cartilago articularis tuberculi costae IV",
+      "action": "Provides a smooth bearing where the rib tubercle meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "5th_rib_art_cart_of_head.r",
+      "layer": "cartilages",
+      "name": "Rib 5 · head cartilage",
+      "latin": "Cartilago articularis capitis costae V",
+      "action": "Provides a smooth bearing where the rib head meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "5th_rib_art_cart_of_tubercle.r",
+      "layer": "cartilages",
+      "name": "Rib 5 · tubercle cartilage",
+      "latin": "Cartilago articularis tuberculi costae V",
+      "action": "Provides a smooth bearing where the rib tubercle meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "6th_rib_art_cart_of_head.r",
+      "layer": "cartilages",
+      "name": "Rib 6 · head cartilage",
+      "latin": "Cartilago articularis capitis costae VI",
+      "action": "Provides a smooth bearing where the rib head meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "6th_rib_art_cart_of_tubercle.r",
+      "layer": "cartilages",
+      "name": "Rib 6 · tubercle cartilage",
+      "latin": "Cartilago articularis tuberculi costae VI",
+      "action": "Provides a smooth bearing where the rib tubercle meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "7th_rib_art_cart_of_head.r",
+      "layer": "cartilages",
+      "name": "Rib 7 · head cartilage",
+      "latin": "Cartilago articularis capitis costae VII",
+      "action": "Provides a smooth bearing where the rib head meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "7th_rib_art_cart_of_tubercle.r",
+      "layer": "cartilages",
+      "name": "Rib 7 · tubercle cartilage",
+      "latin": "Cartilago articularis tuberculi costae VII",
+      "action": "Provides a smooth bearing where the rib tubercle meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "8th_rib_art_cart_of_head.r",
+      "layer": "cartilages",
+      "name": "Rib 8 · head cartilage",
+      "latin": "Cartilago articularis capitis costae VIII",
+      "action": "Provides a smooth bearing where the rib head meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "8th_rib_art_cart_of_tubercle.r",
+      "layer": "cartilages",
+      "name": "Rib 8 · tubercle cartilage",
+      "latin": "Cartilago articularis tuberculi costae VIII",
+      "action": "Provides a smooth bearing where the rib tubercle meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "9th_rib_art_cart_of_head.r",
+      "layer": "cartilages",
+      "name": "Rib 9 · head cartilage",
+      "latin": "Cartilago articularis capitis costae IX",
+      "action": "Provides a smooth bearing where the rib head meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "9th_rib_art_cart_of_tubercle.r",
+      "layer": "cartilages",
+      "name": "Rib 9 · tubercle cartilage",
+      "latin": "Cartilago articularis tuberculi costae IX",
+      "action": "Provides a smooth bearing where the rib tubercle meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "10th_rib_art_cart_of_head.r",
+      "layer": "cartilages",
+      "name": "Rib 10 · head cartilage",
+      "latin": "Cartilago articularis capitis costae X",
+      "action": "Provides a smooth bearing where the rib head meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "10th_rib_art_cart_of_tubercle.r",
+      "layer": "cartilages",
+      "name": "Rib 10 · tubercle cartilage",
+      "latin": "Cartilago articularis tuberculi costae X",
+      "action": "Provides a smooth bearing where the rib tubercle meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "11th_rib_art_cart_of_head.r",
+      "layer": "cartilages",
+      "name": "Rib 11 · head cartilage",
+      "latin": "Cartilago articularis capitis costae XI",
+      "action": "Provides a smooth bearing where the rib head meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "12th_rib_art_cart_of_head.r",
+      "layer": "cartilages",
+      "name": "Rib 12 · head cartilage",
+      "latin": "Cartilago articularis capitis costae XII",
+      "action": "Provides a smooth bearing where the rib head meets the thoracic spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Annulus_fibrosus_T1_T2",
+      "layer": "cartilages",
+      "name": "Disc T1–T2 · outer ring",
+      "latin": "Anulus fibrosus (T1–T2)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "Annulus_fibrosus_T2_T3",
+      "layer": "cartilages",
+      "name": "Disc T2–T3 · outer ring",
+      "latin": "Anulus fibrosus (T2–T3)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "Annulus_fibrosus_T3_T4",
+      "layer": "cartilages",
+      "name": "Disc T3–T4 · outer ring",
+      "latin": "Anulus fibrosus (T3–T4)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "Annulus_fibrosus_T4_T5",
+      "layer": "cartilages",
+      "name": "Disc T4–T5 · outer ring",
+      "latin": "Anulus fibrosus (T4–T5)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "Annulus_fibrosus_T5_T6",
+      "layer": "cartilages",
+      "name": "Disc T5–T6 · outer ring",
+      "latin": "Anulus fibrosus (T5–T6)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "Annulus_fibrosus_T6_T7",
+      "layer": "cartilages",
+      "name": "Disc T6–T7 · outer ring",
+      "latin": "Anulus fibrosus (T6–T7)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "Annulus_fibrosus_T7_T8",
+      "layer": "cartilages",
+      "name": "Disc T7–T8 · outer ring",
+      "latin": "Anulus fibrosus (T7–T8)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "Annulus_fibrosus_T8_T9",
+      "layer": "cartilages",
+      "name": "Disc T8–T9 · outer ring",
+      "latin": "Anulus fibrosus (T8–T9)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "Annulus_fibrosus_T9_T10",
+      "layer": "cartilages",
+      "name": "Disc T9–T10 · outer ring",
+      "latin": "Anulus fibrosus (T9–T10)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "Annulus_fibrosus_T10_T11",
+      "layer": "cartilages",
+      "name": "Disc T10–T11 · outer ring",
+      "latin": "Anulus fibrosus (T10–T11)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "Annulus_fibrosus_T11_T12",
+      "layer": "cartilages",
+      "name": "Disc T11–T12 · outer ring",
+      "latin": "Anulus fibrosus (T11–T12)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "Annulus_fibrosus_T12_L1",
+      "layer": "cartilages",
+      "name": "Disc T12–L1 · outer ring",
+      "latin": "Anulus fibrosus (T12–L1)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "Art_cart_of_humerus_distal_end.r",
+      "layer": "cartilages",
+      "name": "Distal humeral cartilage",
+      "latin": "Cartilago articularis extremitatis distalis humeri",
+      "action": "Provides a low-friction bearing where the humerus meets the radius and ulna.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Art_cart_of_humerus_head.r",
+      "layer": "cartilages",
+      "name": "Humeral head cartilage",
+      "latin": "Cartilago articularis capitis humeri",
+      "action": "Covers the ball of the shoulder and distributes load against the glenoid.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Art_cart_of_radius_head.r",
+      "layer": "cartilages",
+      "name": "Radial head cartilage",
+      "latin": "Cartilago articularis capitis radii",
+      "action": "Lets the radial head glide against the humerus and rotate against the ulna.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Art_cart_of_ulna__proximal_end_.r-7586804e",
+      "layer": "cartilages",
+      "name": "Proximal ulnar cartilage",
+      "latin": "Cartilago articularis extremitatis proximalis ulnae",
+      "action": "Provides a smooth surface for elbow flexion and extension and proximal radioulnar rotation.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Articular_cartilage_of_acromioclavicular_joint_on_clavicle.r",
+      "layer": "cartilages",
+      "name": "Acromioclavicular cartilage · clavicle",
+      "latin": "Cartilago articularis extremitatis acromialis claviculae",
+      "action": "Forms the clavicular bearing surface of the acromioclavicular joint.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Articular_cartilage_of_acromioclavicular_joint_on_scapula.r",
+      "layer": "cartilages",
+      "name": "Acromioclavicular cartilage · acromion",
+      "latin": "Cartilago articularis acromii",
+      "action": "Forms the scapular bearing surface of the acromioclavicular joint.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Articular_cartilage_of_glenohumeral_joint_on_scapula.r",
+      "layer": "cartilages",
+      "name": "Glenoid cartilage",
+      "latin": "Cartilago articularis cavitatis glenoidalis",
+      "action": "Provides the smooth socket surface on which the humeral head moves.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Articular_cartilage_of_sternoclavicular_joint_on_clavicle.r",
+      "layer": "cartilages",
+      "name": "Sternoclavicular cartilage · clavicle",
+      "latin": "Cartilago articularis extremitatis sternalis claviculae",
+      "action": "Provides the clavicular bearing surface at the sternoclavicular joint.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Articular_disc_of_steroclavicular_joint.r",
+      "layer": "cartilages",
+      "name": "Sternoclavicular disc",
+      "latin": "Discus articularis sternoclavicularis",
+      "action": "Divides the joint into two cavities and helps distribute forces from the arm.",
+      "attachments": "Medial clavicle, first costal cartilage and joint capsule.",
+      "parent": ""
+    },
+    {
+      "id": "Costal_cart_of_1st.rib.r",
+      "layer": "cartilages",
+      "name": "Costal cartilage 1",
+      "latin": "Cartilago costalis I",
+      "action": "Adds flexibility to the front end of the rib so the chest wall can move during breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Costal_cart_of_2nd.rib.r",
+      "layer": "cartilages",
+      "name": "Costal cartilage 2",
+      "latin": "Cartilago costalis II",
+      "action": "Adds flexibility to the front end of the rib so the chest wall can move during breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Costal_cart_of_3rd.rib.r",
+      "layer": "cartilages",
+      "name": "Costal cartilage 3",
+      "latin": "Cartilago costalis III",
+      "action": "Adds flexibility to the front end of the rib so the chest wall can move during breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Costal_cart_of_4th.rib.r",
+      "layer": "cartilages",
+      "name": "Costal cartilage 4",
+      "latin": "Cartilago costalis IV",
+      "action": "Adds flexibility to the front end of the rib so the chest wall can move during breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Costal_cart_of_5th.rib.r",
+      "layer": "cartilages",
+      "name": "Costal cartilage 5",
+      "latin": "Cartilago costalis V",
+      "action": "Adds flexibility to the front end of the rib so the chest wall can move during breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Costal_cart_of_6th.rib.r",
+      "layer": "cartilages",
+      "name": "Costal cartilage 6",
+      "latin": "Cartilago costalis VI",
+      "action": "Adds flexibility to the front end of the rib so the chest wall can move during breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Costal_cart_of_7th.rib.r",
+      "layer": "cartilages",
+      "name": "Costal cartilage 7",
+      "latin": "Cartilago costalis VII",
+      "action": "Adds flexibility to the front end of the rib so the chest wall can move during breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Costal_cart_of_8th.rib.r",
+      "layer": "cartilages",
+      "name": "Costal cartilage 8",
+      "latin": "Cartilago costalis VIII",
+      "action": "Adds flexibility to the front end of the rib so the chest wall can move during breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Costal_cart_of_9th.rib.r",
+      "layer": "cartilages",
+      "name": "Costal cartilage 9",
+      "latin": "Cartilago costalis IX",
+      "action": "Adds flexibility to the front end of the rib so the chest wall can move during breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Costal_cart_of_10th.rib.r",
+      "layer": "cartilages",
+      "name": "Costal cartilage 10",
+      "latin": "Cartilago costalis X",
+      "action": "Adds flexibility to the front end of the rib so the chest wall can move during breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Costal_cart_of_11th.rib.r",
+      "layer": "cartilages",
+      "name": "Costal cartilage 11",
+      "latin": "Cartilago costalis XI",
+      "action": "Adds flexibility to the front end of the rib so the chest wall can move during breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Costal_cart_of_12th.rib.r",
+      "layer": "cartilages",
+      "name": "Costal cartilage 12",
+      "latin": "Cartilago costalis XII",
+      "action": "Adds flexibility to the front end of the rib so the chest wall can move during breathing.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Nucleus_pulposus_C2-T1",
+      "layer": "cartilages",
+      "name": "Disc cores · C2–T1",
+      "latin": "Nuclei pulposi (C2–T1)",
+      "action": "The water-rich centres of these discs distribute compressive load. The atlas groups these cores together.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Nucleus_pulposus_T1-L1",
+      "layer": "cartilages",
+      "name": "Disc cores · T1–L1",
+      "latin": "Nuclei pulposi (T1–L1)",
+      "action": "The water-rich centres of these discs distribute compressive load. The atlas groups these cores together.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Vertebra_C3_art_cart",
+      "layer": "cartilages",
+      "name": "Vertebral cartilage · C3",
+      "latin": "Cartilago articularis vertebrae C3",
+      "action": "Covers the vertebral joint surfaces and allows adjacent vertebrae to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Vertebra_C4_art_cart",
+      "layer": "cartilages",
+      "name": "Vertebral cartilage · C4",
+      "latin": "Cartilago articularis vertebrae C4",
+      "action": "Covers the vertebral joint surfaces and allows adjacent vertebrae to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Vertebra_C5_art_cart",
+      "layer": "cartilages",
+      "name": "Vertebral cartilage · C5",
+      "latin": "Cartilago articularis vertebrae C5",
+      "action": "Covers the vertebral joint surfaces and allows adjacent vertebrae to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Vertebra_C6_art_cart",
+      "layer": "cartilages",
+      "name": "Vertebral cartilage · C6",
+      "latin": "Cartilago articularis vertebrae C6",
+      "action": "Covers the vertebral joint surfaces and allows adjacent vertebrae to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Vertebra_C7_art_cart",
+      "layer": "cartilages",
+      "name": "Vertebral cartilage · C7",
+      "latin": "Cartilago articularis vertebrae C7",
+      "action": "Covers the vertebral joint surfaces and allows adjacent vertebrae to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Vertebra_T1_art_cart",
+      "layer": "cartilages",
+      "name": "Vertebral cartilage · T1",
+      "latin": "Cartilago articularis vertebrae T1",
+      "action": "Covers the vertebral joint surfaces and allows adjacent vertebrae to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Vertebra_T2_art_cart",
+      "layer": "cartilages",
+      "name": "Vertebral cartilage · T2",
+      "latin": "Cartilago articularis vertebrae T2",
+      "action": "Covers the vertebral joint surfaces and allows adjacent vertebrae to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Vertebra_T3_art_cart",
+      "layer": "cartilages",
+      "name": "Vertebral cartilage · T3",
+      "latin": "Cartilago articularis vertebrae T3",
+      "action": "Covers the vertebral joint surfaces and allows adjacent vertebrae to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Vertebra_T4_art_cart",
+      "layer": "cartilages",
+      "name": "Vertebral cartilage · T4",
+      "latin": "Cartilago articularis vertebrae T4",
+      "action": "Covers the vertebral joint surfaces and allows adjacent vertebrae to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Vertebra_T5_art_cart",
+      "layer": "cartilages",
+      "name": "Vertebral cartilage · T5",
+      "latin": "Cartilago articularis vertebrae T5",
+      "action": "Covers the vertebral joint surfaces and allows adjacent vertebrae to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Vertebra_T6_art_cart",
+      "layer": "cartilages",
+      "name": "Vertebral cartilage · T6",
+      "latin": "Cartilago articularis vertebrae T6",
+      "action": "Covers the vertebral joint surfaces and allows adjacent vertebrae to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Vertebra_T7_art_cart",
+      "layer": "cartilages",
+      "name": "Vertebral cartilage · T7",
+      "latin": "Cartilago articularis vertebrae T7",
+      "action": "Covers the vertebral joint surfaces and allows adjacent vertebrae to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Vertebra_T8_art_cart",
+      "layer": "cartilages",
+      "name": "Vertebral cartilage · T8",
+      "latin": "Cartilago articularis vertebrae T8",
+      "action": "Covers the vertebral joint surfaces and allows adjacent vertebrae to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Vertebra_T9_art_cart",
+      "layer": "cartilages",
+      "name": "Vertebral cartilage · T9",
+      "latin": "Cartilago articularis vertebrae T9",
+      "action": "Covers the vertebral joint surfaces and allows adjacent vertebrae to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Vertebra_T10_art_cart",
+      "layer": "cartilages",
+      "name": "Vertebral cartilage · T10",
+      "latin": "Cartilago articularis vertebrae T10",
+      "action": "Covers the vertebral joint surfaces and allows adjacent vertebrae to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Vertebra_T11_art_cart",
+      "layer": "cartilages",
+      "name": "Vertebral cartilage · T11",
+      "latin": "Cartilago articularis vertebrae T11",
+      "action": "Covers the vertebral joint surfaces and allows adjacent vertebrae to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Vertebra_T12_art_cart",
+      "layer": "cartilages",
+      "name": "Vertebral cartilage · T12",
+      "latin": "Cartilago articularis vertebrae T12",
+      "action": "Covers the vertebral joint surfaces and allows adjacent vertebrae to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Xiphoid_process",
+      "layer": "cartilages",
+      "name": "Xiphoid process",
+      "latin": "Processus xiphoideus",
+      "action": "Provides attachment for the diaphragm and abdominal wall at the lower tip of the sternum.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "annulus_fibrosus_C2_C3",
+      "layer": "cartilages",
+      "name": "Disc C2–C3 · outer ring",
+      "latin": "Anulus fibrosus (C2–C3)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "annulus_fibrosus_C3_C4",
+      "layer": "cartilages",
+      "name": "Disc C3–C4 · outer ring",
+      "latin": "Anulus fibrosus (C3–C4)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "annulus_fibrosus_C4_C5",
+      "layer": "cartilages",
+      "name": "Disc C4–C5 · outer ring",
+      "latin": "Anulus fibrosus (C4–C5)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "annulus_fibrosus_C5_C6",
+      "layer": "cartilages",
+      "name": "Disc C5–C6 · outer ring",
+      "latin": "Anulus fibrosus (C5–C6)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "annulus_fibrosus_C6_C7",
+      "layer": "cartilages",
+      "name": "Disc C6–C7 · outer ring",
+      "latin": "Anulus fibrosus (C6–C7)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "annulus_fibrosus_C7_T1",
+      "layer": "cartilages",
+      "name": "Disc C7–T1 · outer ring",
+      "latin": "Anulus fibrosus (C7–T1)",
+      "action": "The fibrous outer ring of the disc resists twisting and contains its soft core.",
+      "attachments": "Between the adjacent vertebral bodies and their endplates.",
+      "parent": ""
+    },
+    {
+      "id": "art_cart_of_Atlas__C1",
+      "layer": "cartilages",
+      "name": "Atlas articular cartilage",
+      "latin": "Cartilago articularis atlantis",
+      "action": "Provides smooth joint surfaces for head and upper neck movement.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "art_cart_of_Axis__C2",
+      "layer": "cartilages",
+      "name": "Axis articular cartilage",
+      "latin": "Cartilago articularis axis",
+      "action": "Provides smooth joint surfaces for upper neck rotation and movement.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "art_cart_of_sternoclavicular_joint_on_manubrium.r",
+      "layer": "cartilages",
+      "name": "Sternoclavicular cartilage · sternum",
+      "latin": "Cartilago articularis incisurae clavicularis sterni",
+      "action": "Forms the sternal bearing surface of the sternoclavicular joint.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "art_cart_of_sternocostal_joint_on_manubrium.r",
+      "layer": "cartilages",
+      "name": "Sternocostal cartilage · manubrium",
+      "latin": "Cartilago articularis manubrii sterni",
+      "action": "Supports articulation between the upper costal cartilages and the manubrium.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "art_cart_of_sternocostal_joints_on_sternal_body.r",
+      "layer": "cartilages",
+      "name": "Sternocostal cartilage · sternal body",
+      "latin": "Cartilago articularis corporis sterni",
+      "action": "Supports movement where costal cartilages meet the body of the sternum.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Acromioclavicular_capsule.r",
+      "layer": "joints-ligaments",
+      "name": "Acromioclavicular joint capsule",
+      "latin": "Capsula articularis articulationis acromioclavicularis",
+      "action": "Encloses the small joint that allows the scapula to adjust relative to the clavicle.",
+      "attachments": "Articular margins of the acromion and outer clavicle.",
+      "parent": ""
+    },
+    {
+      "id": "Acromioclavicular_disc.r",
+      "layer": "cartilages",
+      "name": "Acromioclavicular disc",
+      "latin": "Discus articularis acromioclavicularis",
+      "action": "Fibrocartilage that helps distribute load at the outer end of the clavicle.",
+      "attachments": "Within the acromioclavicular joint capsule.",
+      "parent": ""
+    },
+    {
+      "id": "Acromioclavicular_ligament.r",
+      "layer": "joints-ligaments",
+      "name": "Acromioclavicular ligament",
+      "latin": "Ligamentum acromioclaviculare",
+      "action": "Reinforces the upper capsule and limits sliding between clavicle and acromion.",
+      "attachments": "Acromion to the lateral clavicle.",
+      "parent": ""
+    },
+    {
+      "id": "Anterior_sternoclavicular_ligament.r",
+      "layer": "joints-ligaments",
+      "name": "Anterior sternoclavicular ligament",
+      "latin": "Ligamentum sternoclaviculare anterius",
+      "action": "Reinforces the front of the joint between the breastbone and collarbone.",
+      "attachments": "Anterior medial clavicle to the manubrium.",
+      "parent": ""
+    },
+    {
+      "id": "Articular_capsule_of_elbow_joint.r",
+      "layer": "joints-ligaments",
+      "name": "Elbow joint capsule",
+      "latin": "Capsula articularis articulationis cubiti",
+      "action": "Encloses the elbow articulations while permitting bending, straightening and forearm rotation.",
+      "attachments": "Distal humerus to the proximal ulna and annular ligament.",
+      "parent": ""
+    },
+    {
+      "id": "Articular_capsule_of_glenohumeral_joint.r",
+      "layer": "joints-ligaments",
+      "name": "Shoulder joint capsule",
+      "latin": "Capsula articularis articulationis glenohumeralis",
+      "action": "Encloses the shoulder joint and accommodates its wide range of movement.",
+      "attachments": "Glenoid margin and labrum to the anatomical neck of the humerus, extending lower inferiorly.",
+      "parent": ""
+    },
+    {
+      "id": "Conoid_ligament__part_of_coracoclavicular_ligament_.r-3ec2864e",
+      "layer": "joints-ligaments",
+      "name": "Conoid ligament",
+      "latin": "Ligamentum conoideum",
+      "action": "The medial part of the coracoclavicular ligament helps suspend the scapula.",
+      "attachments": "Base of the coracoid to the conoid tubercle of the clavicle.",
+      "parent": "coracoclavicular"
+    },
+    {
+      "id": "Coraco-acromial_ligament.r",
+      "layer": "joints-ligaments",
+      "name": "Coracoacromial ligament",
+      "latin": "Ligamentum coracoacromiale",
+      "action": "Forms an arch above the humeral head with the coracoid and acromion.",
+      "attachments": "Coracoid process to the acromion.",
+      "parent": ""
+    },
+    {
+      "id": "Coracohumeral_ligament.r",
+      "layer": "joints-ligaments",
+      "name": "Coracohumeral ligament",
+      "latin": "Ligamentum coracohumerale",
+      "action": "Strengthens the upper shoulder capsule and helps support the hanging arm.",
+      "attachments": "Base of the coracoid to the greater and lesser tubercles through the capsule.",
+      "parent": ""
+    },
+    {
+      "id": "Costoclavicular_ligament.r",
+      "layer": "joints-ligaments",
+      "name": "Costoclavicular ligament",
+      "latin": "Ligamentum costoclaviculare",
+      "action": "Anchors the medial clavicle and limits how far it can rise.",
+      "attachments": "First rib and its cartilage to the undersurface of the clavicle.",
+      "parent": ""
+    },
+    {
+      "id": "Glenoid_labrum.r",
+      "layer": "cartilages",
+      "name": "Glenoid labrum",
+      "latin": "Labrum glenoidale",
+      "action": "A fibrocartilage rim that deepens the shoulder socket and provides attachment for the capsule and long head of biceps.",
+      "attachments": "Rim of the glenoid cavity of the scapula.",
+      "parent": ""
+    },
+    {
+      "id": "Inferior_glenohumeral_ligament.r",
+      "layer": "joints-ligaments",
+      "name": "Inferior glenohumeral ligament",
+      "latin": "Ligamentum glenohumerale inferius",
+      "action": "Forms a capsular sling that supports the humeral head when the arm is raised.",
+      "attachments": "Inferior glenoid rim and labrum to the lower humeral neck.",
+      "parent": ""
+    },
+    {
+      "id": "Inferior_transverse_scapular_ligament.r",
+      "layer": "joints-ligaments",
+      "name": "Inferior transverse scapular ligament",
+      "latin": "Ligamentum transversum scapulae inferius",
+      "action": "Bridges the spinoglenoid notch on the back of the scapula.",
+      "attachments": "Scapular spine to the posterior glenoid neck.",
+      "parent": ""
+    },
+    {
+      "id": "Interclavicular_ligament.r",
+      "layer": "joints-ligaments",
+      "name": "Interclavicular ligament",
+      "latin": "Ligamentum interclaviculare",
+      "action": "Links the clavicles and helps resist downward movement of the shoulder girdle.",
+      "attachments": "Medial clavicles across the upper margin of the manubrium.",
+      "parent": ""
+    },
+    {
+      "id": "Middle_glenohumeral_ligament.r",
+      "layer": "joints-ligaments",
+      "name": "Middle glenohumeral ligament",
+      "latin": "Ligamentum glenohumerale medium",
+      "action": "Reinforces the front of the shoulder capsule and checks forward translation of the humeral head.",
+      "attachments": "Anterior glenoid region to the anterior anatomical neck of the humerus.",
+      "parent": ""
+    },
+    {
+      "id": "Oblique_cord_or_radio-ulnar_syndesmosis.r",
+      "layer": "joints-ligaments",
+      "name": "Oblique cord",
+      "latin": "Chorda obliqua",
+      "action": "Helps bind the proximal radius and ulna together.",
+      "attachments": "Proximal ulna to the radius just below the radial tuberosity.",
+      "parent": ""
+    },
+    {
+      "id": "Posterior_Sternoclavicular_ligament.r",
+      "layer": "joints-ligaments",
+      "name": "Posterior sternoclavicular ligament",
+      "latin": "Ligamentum sternoclaviculare posterius",
+      "action": "Reinforces the back of the sternoclavicular joint and checks excessive displacement.",
+      "attachments": "Posterior medial clavicle to the manubrium.",
+      "parent": ""
+    },
+    {
+      "id": "Quadrate_ligament.r",
+      "layer": "joints-ligaments",
+      "name": "Quadrate ligament",
+      "latin": "Ligamentum quadratum",
+      "action": "Steadies the proximal radioulnar joint during forearm rotation.",
+      "attachments": "Inferior margin of the radial notch of the ulna to the radial neck.",
+      "parent": ""
+    },
+    {
+      "id": "Radial_annular_ligament.r",
+      "layer": "joints-ligaments",
+      "name": "Annular ligament of radius",
+      "latin": "Ligamentum anulare radii",
+      "action": "Holds the radial head against the ulna while allowing it to rotate.",
+      "attachments": "Anterior and posterior margins of the radial notch of the ulna.",
+      "parent": ""
+    },
+    {
+      "id": "Radial_collateral_ligament_of_elbow.r",
+      "layer": "joints-ligaments",
+      "name": "Radial collateral ligament of elbow",
+      "latin": "Ligamentum collaterale radiale",
+      "action": "Supports the outer elbow against sideways loading.",
+      "attachments": "Lateral epicondyle of the humerus to the annular ligament.",
+      "parent": ""
+    },
+    {
+      "id": "Sternoclavicular_capsule.r",
+      "layer": "joints-ligaments",
+      "name": "Sternoclavicular joint capsule",
+      "latin": "Capsula articularis articulationis sternoclavicularis",
+      "action": "Encloses the joint that lets the clavicle move relative to the chest.",
+      "attachments": "Articular margins of the medial clavicle, manubrium and first costal cartilage.",
+      "parent": ""
+    },
+    {
+      "id": "Superior_glenohumeral_ligament.r",
+      "layer": "joints-ligaments",
+      "name": "Superior glenohumeral ligament",
+      "latin": "Ligamentum glenohumerale superius",
+      "action": "Helps support the humeral head when the arm rests at the side.",
+      "attachments": "Superior glenoid and labral region to the humerus near the lesser tubercle.",
+      "parent": ""
+    },
+    {
+      "id": "Superior_transverse_scapular_ligament.r",
+      "layer": "joints-ligaments",
+      "name": "Superior transverse scapular ligament",
+      "latin": "Ligamentum transversum scapulae superius",
+      "action": "Bridges the suprascapular notch, forming a passage for the suprascapular nerve.",
+      "attachments": "Margins of the suprascapular notch.",
+      "parent": ""
+    },
+    {
+      "id": "Transverse_humeral_ligament.r",
+      "layer": "joints-ligaments",
+      "name": "Transverse humeral ligament",
+      "latin": "Ligamentum transversum humeri",
+      "action": "Bridges the groove carrying the long biceps tendon.",
+      "attachments": "Greater to lesser tubercle of the humerus.",
+      "parent": ""
+    },
+    {
+      "id": "Trapezoid_ligament__part_of_coracoclavicular_ligament_.-c6ce84e5",
+      "layer": "joints-ligaments",
+      "name": "Trapezoid ligament",
+      "latin": "Ligamentum trapezoideum",
+      "action": "The lateral part of the coracoclavicular ligament helps resist displacement of the clavicle relative to the scapula.",
+      "attachments": "Coracoid process to the trapezoid line of the clavicle.",
+      "parent": "coracoclavicular"
+    },
+    {
+      "id": "Ulnar_collateral_ligament_of_elbow.r",
+      "layer": "joints-ligaments",
+      "name": "Ulnar collateral ligament of elbow",
+      "latin": "Ligamentum collaterale ulnare",
+      "action": "Resists forces that open the inner side of the elbow.",
+      "attachments": "Medial epicondyle to the coronoid process and olecranon of the ulna.",
+      "parent": ""
+    },
+    {
+      "id": "Abdominal_head_of_pectoralis_major_muscle.r",
+      "layer": "muscles",
+      "name": "Abdominal part of pectoralis major",
+      "latin": "Pars abdominalis musculi pectoralis majoris",
+      "action": "Helps pull a raised arm down and across the body.",
+      "attachments": "External oblique aponeurosis to the lateral lip of the intertubercular groove.",
+      "parent": "pectoralis"
+    },
+    {
+      "id": "Acromial_part_of_deltoid_muscle.r",
+      "layer": "muscles",
+      "name": "Middle deltoid",
+      "latin": "Pars acromialis musculi deltoidei",
+      "action": "Raises the arm out to the side.",
+      "attachments": "Acromion to the deltoid tuberosity.",
+      "parent": "deltoid"
+    },
+    {
+      "id": "Anconeus_muscle.r",
+      "layer": "muscles",
+      "name": "Anconeus",
+      "latin": "Musculus anconeus",
+      "action": "Helps the triceps straighten and stabilise the elbow.",
+      "attachments": "Lateral epicondyle of the humerus to the olecranon and adjacent proximal ulna.",
+      "parent": ""
+    },
+    {
+      "id": "Ascending_part_of_Trapezius_muscle.r",
+      "layer": "muscles",
+      "name": "Lower trapezius",
+      "latin": "Pars ascendens musculi trapezii",
+      "action": "Draws the scapula down and helps rotate its socket upwards.",
+      "attachments": "Lower thoracic spinous processes to the medial end of the scapular spine.",
+      "parent": "trapezius"
+    },
+    {
+      "id": "Brachialis_muscle.r",
+      "layer": "muscles",
+      "name": "Brachialis",
+      "latin": "Musculus brachialis",
+      "action": "Bends the elbow with the palm facing either up or down.",
+      "attachments": "Distal anterior humerus to the coronoid process and tuberosity of the ulna.",
+      "parent": ""
+    },
+    {
+      "id": "Clavicular_head_of_pectoralis_major_muscle.r",
+      "layer": "muscles",
+      "name": "Clavicular head of pectoralis major",
+      "latin": "Pars clavicularis musculi pectoralis majoris",
+      "action": "Lifts the upper arm forwards and draws it across the chest.",
+      "attachments": "Medial clavicle to the lateral lip of the intertubercular groove.",
+      "parent": "pectoralis"
+    },
+    {
+      "id": "Clavicular_part_of_deltoid_muscle.r",
+      "layer": "muscles",
+      "name": "Anterior deltoid",
+      "latin": "Pars clavicularis musculi deltoidei",
+      "action": "Lifts the arm forwards and rotates it inwards.",
+      "attachments": "Lateral third of the clavicle to the deltoid tuberosity.",
+      "parent": "deltoid"
+    },
+    {
+      "id": "Coracobrachialis_muscle.r",
+      "layer": "muscles",
+      "name": "Coracobrachialis",
+      "latin": "Musculus coracobrachialis",
+      "action": "Moves the upper arm forwards and towards the body.",
+      "attachments": "Coracoid process to the medial shaft of the humerus.",
+      "parent": ""
+    },
+    {
+      "id": "Descending_part_of_Trapezius_muscle.r",
+      "layer": "muscles",
+      "name": "Upper trapezius",
+      "latin": "Pars descendens musculi trapezii",
+      "action": "Elevates the shoulder girdle and assists upward rotation.",
+      "attachments": "Occiput and nuchal ligament to the lateral clavicle.",
+      "parent": "trapezius"
+    },
+    {
+      "id": "Infraspinatus_muscle.r",
+      "layer": "muscles",
+      "name": "Infraspinatus",
+      "latin": "Musculus infraspinatus",
+      "action": "Turns the upper arm outwards and steadies the shoulder joint.",
+      "attachments": "Infraspinous fossa to the middle facet of the greater tubercle of the humerus.",
+      "parent": ""
+    },
+    {
+      "id": "Lateral_head_of_triceps_brachii.r",
+      "layer": "muscles",
+      "name": "Lateral head of triceps",
+      "latin": "Caput laterale musculi tricipitis brachii",
+      "action": "Straightens the elbow, especially against resistance.",
+      "attachments": "Posterior humerus above the radial groove to the olecranon.",
+      "parent": "triceps"
+    },
+    {
+      "id": "Latissimus_dorsi.r",
+      "layer": "muscles",
+      "name": "Latissimus dorsi",
+      "latin": "Musculus latissimus dorsi",
+      "action": "Pulls a raised arm down and back and turns it inwards.",
+      "attachments": "Lower thoracic spine, thoracolumbar fascia, iliac crest and lower ribs to the floor of the intertubercular groove.",
+      "parent": ""
+    },
+    {
+      "id": "Levator_scapulae.r",
+      "layer": "muscles",
+      "name": "Levator scapulae",
+      "latin": "Musculus levator scapulae",
+      "action": "Elevates the scapula and turns its socket downwards.",
+      "attachments": "C1–C4 transverse processes to the upper medial border of the scapula.",
+      "parent": ""
+    },
+    {
+      "id": "Long_head_of_biceps_brachii.r",
+      "layer": "muscles",
+      "name": "Long head of biceps",
+      "latin": "Caput longum musculi bicipitis brachii",
+      "action": "Bends the elbow and turns the palm upwards. Its proximal tendon passes over the humeral head.",
+      "attachments": "Supraglenoid tubercle and superior labrum to the radial tuberosity and forearm fascia via the shared distal attachments.",
+      "parent": "biceps"
+    },
+    {
+      "id": "Long_head_of_triceps_brachii.r",
+      "layer": "muscles",
+      "name": "Long head of triceps",
+      "latin": "Caput longum musculi tricipitis brachii",
+      "action": "Straightens the elbow and helps draw the upper arm backwards and towards the body.",
+      "attachments": "Infraglenoid tubercle of the scapula to the olecranon via the triceps tendon.",
+      "parent": "triceps"
+    },
+    {
+      "id": "Medial_head_of_triceps_brachii.r",
+      "layer": "muscles",
+      "name": "Medial head of triceps",
+      "latin": "Caput mediale musculi tricipitis brachii",
+      "action": "Supplies elbow extension throughout its range.",
+      "attachments": "Posterior humerus below the radial groove to the olecranon.",
+      "parent": "triceps"
+    },
+    {
+      "id": "Pectoralis_minor_muscle.r",
+      "layer": "muscles",
+      "name": "Pectoralis minor",
+      "latin": "Musculus pectoralis minor",
+      "action": "Draws the scapula forwards and downwards against the chest.",
+      "attachments": "Ribs 3–5 to the coracoid process.",
+      "parent": ""
+    },
+    {
+      "id": "Rhomboid_major_muscle.r",
+      "layer": "muscles",
+      "name": "Rhomboid major",
+      "latin": "Musculus rhomboideus major",
+      "action": "Draws the scapula towards the spine and rotates its socket downwards.",
+      "attachments": "T2–T5 spinous processes to the medial scapular border below the scapular spine.",
+      "parent": ""
+    },
+    {
+      "id": "Rhomboid_minor_muscle.r",
+      "layer": "muscles",
+      "name": "Rhomboid minor",
+      "latin": "Musculus rhomboideus minor",
+      "action": "Retracts the scapula and supports its medial border.",
+      "attachments": "Nuchal ligament and C7–T1 spinous processes to the root of the scapular spine.",
+      "parent": ""
+    },
+    {
+      "id": "Serratus_anterior_muscle.r",
+      "layer": "muscles",
+      "name": "Serratus anterior",
+      "latin": "Musculus serratus anterior",
+      "action": "Slides the scapula forwards around the ribs and rotates it upwards during an overhead reach.",
+      "attachments": "Upper eight or nine ribs to the rib-facing surface of the medial scapular border.",
+      "parent": ""
+    },
+    {
+      "id": "Short_head_of_biceps_brachii.r",
+      "layer": "muscles",
+      "name": "Short head of biceps",
+      "latin": "Caput breve musculi bicipitis brachii",
+      "action": "Bends the elbow, turns the palm upwards and assists shoulder flexion.",
+      "attachments": "Coracoid process to the radial tuberosity and forearm fascia via the shared distal attachments.",
+      "parent": "biceps"
+    },
+    {
+      "id": "Spinal_part_of_deltoid_muscle.r",
+      "layer": "muscles",
+      "name": "Posterior deltoid",
+      "latin": "Pars spinalis musculi deltoidei",
+      "action": "Moves the arm backwards and rotates it outwards.",
+      "attachments": "Spine of the scapula to the deltoid tuberosity.",
+      "parent": "deltoid"
+    },
+    {
+      "id": "Sternocostal_head_of_pectoralis_major_muscle.r",
+      "layer": "muscles",
+      "name": "Sternocostal head of pectoralis major",
+      "latin": "Pars sternocostalis musculi pectoralis majoris",
+      "action": "Draws the arm inwards and pulls a raised arm down.",
+      "attachments": "Sternum and upper costal cartilages to the lateral lip of the intertubercular groove.",
+      "parent": "pectoralis"
+    },
+    {
+      "id": "Subclavius_muscle.r",
+      "layer": "muscles",
+      "name": "Subclavius",
+      "latin": "Musculus subclavius",
+      "action": "Anchors and gently depresses the clavicle.",
+      "attachments": "First rib and its costal cartilage to the underside of the clavicle.",
+      "parent": ""
+    },
+    {
+      "id": "Subscapularis_muscle.r",
+      "layer": "muscles",
+      "name": "Subscapularis",
+      "latin": "Musculus subscapularis",
+      "action": "Turns the upper arm inwards and steadies the humeral head.",
+      "attachments": "Subscapular fossa on the rib-facing scapula to the lesser tubercle of the humerus.",
+      "parent": ""
+    },
+    {
+      "id": "Supraspinatus_muscle.r",
+      "layer": "muscles",
+      "name": "Supraspinatus",
+      "latin": "Musculus supraspinatus",
+      "action": "Helps lift the arm out to the side and steadies the humeral head in its socket.",
+      "attachments": "Supraspinous fossa of the scapula to the superior facet of the greater tubercle.",
+      "parent": ""
+    },
+    {
+      "id": "Teres_major_muscle.r",
+      "layer": "muscles",
+      "name": "Teres major",
+      "latin": "Musculus teres major",
+      "action": "Draws the arm back, inwards and towards the body.",
+      "attachments": "Inferior angle of the scapula to the medial lip of the intertubercular groove.",
+      "parent": ""
+    },
+    {
+      "id": "Teres_minor_muscle.r",
+      "layer": "muscles",
+      "name": "Teres minor",
+      "latin": "Musculus teres minor",
+      "action": "Turns the upper arm outwards and helps centre the humeral head.",
+      "attachments": "Lateral border of the scapula to the inferior facet of the greater tubercle.",
+      "parent": ""
+    },
+    {
+      "id": "Transverse_part_of_trapezius_muscle.r",
+      "layer": "muscles",
+      "name": "Middle trapezius",
+      "latin": "Pars transversa musculi trapezii",
+      "action": "Draws the shoulder blade towards the spine.",
+      "attachments": "Lower cervical and upper thoracic spinous processes to the acromion and scapular spine.",
+      "parent": "trapezius"
+    },
+    {
+      "id": "Bicipital_aponeurosis.r",
+      "layer": "tendons-fascia",
+      "name": "Bicipital aponeurosis",
+      "latin": "Aponeurosis musculi bicipitis brachii",
+      "action": "Spreads some of the biceps pull into the forearm fascia.",
+      "attachments": "Distal biceps to the deep fascia of the medial forearm.",
+      "parent": ""
+    },
+    {
+      "id": "Common_tendon_of_biceps_brachii.r",
+      "layer": "tendons-fascia",
+      "name": "Distal biceps tendon",
+      "latin": "Tendo musculi bicipitis brachii",
+      "action": "Transfers biceps force to the radius to bend the elbow and turn the palm upwards.",
+      "attachments": "Biceps brachii to the radial tuberosity.",
+      "parent": ""
+    },
+    {
+      "id": "Common_tendon_of_triceps_brachii.r",
+      "layer": "tendons-fascia",
+      "name": "Common triceps tendon",
+      "latin": "Tendo musculi tricipitis brachii",
+      "action": "Transmits the pull of the three triceps heads to extend the elbow.",
+      "attachments": "Triceps brachii to the olecranon of the ulna.",
+      "parent": ""
+    },
+    {
+      "id": "Bicipitoradial_bursa",
+      "layer": "bursae",
+      "name": "Bicipitoradial bursa",
+      "latin": "Bursa bicipitoradialis",
+      "action": "Reduces rubbing between the distal biceps tendon and the radial tuberosity during forearm rotation.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Coracobrachial_bursa.r",
+      "layer": "bursae",
+      "name": "Coracobrachial bursa",
+      "latin": "Bursa coracobrachialis",
+      "action": "Provides a gliding plane around the coracobrachialis near its origin.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Infraserratus_bursa.r",
+      "layer": "bursae",
+      "name": "Infraserratus bursa",
+      "latin": "Bursa infraserrata",
+      "action": "Allows serratus anterior to slide against the chest wall.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Interosseous_cubital_bursa.r",
+      "layer": "bursae",
+      "name": "Interosseous cubital bursa",
+      "latin": "Bursa cubitalis interossea",
+      "action": "Reduces friction between the distal biceps tendon and neighbouring proximal forearm structures.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Intratendinous_olecranon_bursa.r",
+      "layer": "bursae",
+      "name": "Intratendinous olecranon bursa",
+      "latin": "Bursa intratendinea olecrani",
+      "action": "Facilitates sliding within the triceps tendon near the tip of the elbow.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Long_head_of_biceps_brachii_tendon_sheath.r",
+      "layer": "bursae",
+      "name": "Long biceps tendon sheath",
+      "latin": "Vagina synovialis intertubercularis",
+      "action": "Helps the long biceps tendon glide through the intertubercular groove.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Subacromial_bursa.r",
+      "layer": "bursae",
+      "name": "Subacromial part",
+      "latin": "Bursa subacromialis",
+      "action": "Allows the rotator cuff to glide beneath the acromial arch.",
+      "attachments": "",
+      "parent": "subacromial"
+    },
+    {
+      "id": "Subcutaneous_acromial_bursa.r",
+      "layer": "bursae",
+      "name": "Subcutaneous acromial bursa",
+      "latin": "Bursa subcutanea acromialis",
+      "action": "Cushions the skin over the acromion.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Subcutaneous_olecranon_bursa.r",
+      "layer": "bursae",
+      "name": "Subcutaneous olecranon bursa",
+      "latin": "Bursa subcutanea olecrani",
+      "action": "Cushions the tip of the elbow and allows the overlying skin to glide.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Subdeltoid_bursa.r",
+      "layer": "bursae",
+      "name": "Subdeltoid part",
+      "latin": "Bursa subdeltoidea",
+      "action": "Reduces friction between the deltoid and the underlying cuff and proximal humerus.",
+      "attachments": "",
+      "parent": "subacromial"
+    },
+    {
+      "id": "Subtendinous_bursa_of_infraspinatus_muscle.r",
+      "layer": "bursae",
+      "name": "Infraspinatus bursa",
+      "latin": "Bursa subtendinea musculi infraspinati",
+      "action": "Reduces friction beneath the infraspinatus tendon as the shoulder rotates.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Subtendinous_bursa_of_latissimus_dorsi.r",
+      "layer": "bursae",
+      "name": "Latissimus dorsi bursa",
+      "latin": "Bursa subtendinea musculi latissimi dorsi",
+      "action": "Reduces friction beneath the latissimus tendon near its humeral insertion.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Subtendinous_bursa_of_subscapularis.r",
+      "layer": "bursae",
+      "name": "Subscapularis bursa",
+      "latin": "Bursa subtendinea musculi subscapularis",
+      "action": "Allows the subscapularis tendon to glide against the anterior scapular neck.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Subtendinous_bursa_of_teres_major.r",
+      "layer": "bursae",
+      "name": "Teres major bursa",
+      "latin": "Bursa subtendinea musculi teretis majoris",
+      "action": "Reduces friction beneath the teres major tendon near its insertion.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Subtendinous_bursa_of_trapezius.r",
+      "layer": "bursae",
+      "name": "Trapezius bursa",
+      "latin": "Bursa subtendinea musculi trapezii",
+      "action": "Allows the lower trapezius tendon to glide over the scapular spine.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Subtendinous_bursa_of_triceps_brachii.r",
+      "layer": "bursae",
+      "name": "Subtendinous triceps bursa",
+      "latin": "Bursa subtendinea musculi tricipitis brachii",
+      "action": "Allows the triceps tendon to glide over the olecranon.",
+      "attachments": "",
+      "parent": ""
+    },
+    {
+      "id": "Supraserratus_bursa.r",
+      "layer": "bursae",
+      "name": "Supraserratus bursa",
+      "latin": "Bursa supraserrata",
+      "action": "Allows the scapula and subscapularis to glide over serratus anterior.",
+      "attachments": "",
+      "parent": ""
+    }
+  ],
+  "families": {
+    "deltoid": {
+      "name": "Deltoid",
+      "latin": "Musculus deltoideus",
+      "action": "Raises the arm. Its front and back fibres also swing and rotate the arm in opposite directions.",
+      "attachments": "Outer clavicle, acromion and scapular spine to the deltoid tuberosity of the humerus.",
+      "parent": ""
+    },
+    "biceps": {
+      "name": "Biceps brachii",
+      "latin": "Musculus biceps brachii",
+      "action": "Bends the elbow and turns the palm upwards.",
+      "attachments": "Two heads on the scapula converge on the radial tuberosity and forearm fascia.",
+      "parent": ""
+    },
+    "triceps": {
+      "name": "Triceps brachii",
+      "latin": "Musculus triceps brachii",
+      "action": "Straightens the elbow. Its long head can also move the arm at the shoulder.",
+      "attachments": "Scapula and posterior humerus to the olecranon of the ulna.",
+      "parent": ""
+    },
+    "pectoralis": {
+      "name": "Pectoralis major",
+      "latin": "Musculus pectoralis major",
+      "action": "Draws the upper arm across the chest and turns it inwards.",
+      "attachments": "Clavicle, sternum, costal cartilages and abdominal aponeurosis to the lateral lip of the intertubercular groove of the humerus.",
+      "parent": ""
+    },
+    "trapezius": {
+      "name": "Trapezius",
+      "latin": "Musculus trapezius",
+      "action": "Positions the shoulder blade and helps rotate it upwards when you reach overhead.",
+      "attachments": "Occiput, nuchal ligament and C7–T12 spinous processes to the lateral clavicle, acromion and scapular spine.",
+      "parent": ""
+    },
+    "coracoclavicular": {
+      "name": "Coracoclavicular ligament",
+      "latin": "Ligamentum coracoclaviculare",
+      "action": "Suspends the scapula from the clavicle and helps stabilise the acromioclavicular joint.",
+      "attachments": "Coracoid process to the underside of the lateral clavicle.",
+      "parent": ""
+    },
+    "subacromial": {
+      "name": "Subacromial–subdeltoid bursa",
+      "latin": "Bursa subacromialis et subdeltoidea",
+      "action": "Allows the cuff and deltoid to glide against one another as the arm rises.",
+      "attachments": "",
+      "parent": ""
+    }
+  },
+  "credit": "\"Open3DModel - Upper limb - English labels\" by Open3D project, Jan Kooloos, RadboudUMC, Eungyeol Lee, LUMC et al, https://anatomytool.org/open3dmodel, license: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); geometry converted to compressed glTF without textures, by the 3D Anatomy project. Based on BodyParts3D and Z-Anatomy."
+}
