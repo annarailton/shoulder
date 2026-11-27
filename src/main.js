@@ -93,7 +93,7 @@ async function start() {
     }
     if (id && matchMedia("(max-width:720px)").matches) drawer(false);
     detail();
-    view.select(id ? items.get(id).ids : [], fromList);
+    view.select(id ? items.get(id).ids : []);
     tree();
     if (!fromList && id) {
       const row = $("#tree .active");

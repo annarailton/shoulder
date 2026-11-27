@@ -66,21 +66,12 @@ export async function makeViewer(container, catalog, events) {
 
   const hidden = new Set();
   let selected = new Set();
-  let faded = new Set();
-  let occlusionTimer;
   let presetChange = false;
   const draw = () => renderer.render(scene, camera);
   function appearance() {
     for (const [id, mesh] of meshes) {
       mesh.visible = !hidden.has(id);
       const mat = mesh.material;
-      const dim = faded.has(id);
-      if (mat.transparent !== dim) {
-        mat.transparent = dim;
-        mat.depthWrite = !dim;
-        mat.needsUpdate = true;
-      }
-      mat.opacity = dim ? 0.115 : 1;
       const entry = entries.get(id);
       const isSelected = selected.has(id);
       mat.color.set(isSelected ? "#31a993" : layers.get(entry.layer).color);
@@ -89,60 +80,13 @@ export async function makeViewer(container, catalog, events) {
     }
     draw();
   }
-  // Probe the silhouette from the current camera. A surface only fades if a ray
-  // hits its triangles between the camera and a point on the selected anatomy.
-  const probe = new THREE.Raycaster();
-  function reveal() {
-    faded = new Set();
-    const targets = [...selected].filter((id) => !hidden.has(id));
-    if (targets.length) {
-      const point = new THREE.Vector3();
-      const direction = new THREE.Vector3();
-      const hits = [];
-      const candidates = [...meshes].filter(
-        ([id]) => !hidden.has(id) && !selected.has(id),
-      );
-      for (const target of targets) {
-        const mesh = meshes.get(target);
-        const vertices = mesh.geometry.getAttribute("position");
-        const step = Math.max(1, Math.floor(vertices.count / 90));
-        for (let i = 0; i < vertices.count; i += step) {
-          point.fromBufferAttribute(vertices, i).applyMatrix4(mesh.matrixWorld);
-          direction.subVectors(point, camera.position);
-          probe.far = direction.length() - 0.0001;
-          probe.set(camera.position, direction.normalize());
-          for (const [id, other] of candidates) {
-            if (faded.has(id) || !probe.ray.intersectsBox(bounds.get(id)))
-              continue;
-            hits.length = 0;
-            other.raycast(probe, hits);
-            if (hits.length) faded.add(id);
-          }
-        }
-      }
-    }
-    appearance();
-  }
-  function select(ids, follow = true) {
+  function select(ids) {
     selected = new Set(ids);
-    const visible = ids.filter((id) => !hidden.has(id));
-    if (follow && visible.length) {
-      const centre = boxFor(visible)
-        .getCenter(new THREE.Vector3())
-        .project(camera);
-      if (
-        Math.abs(centre.x) > 0.75 ||
-        Math.abs(centre.y) > 0.76 ||
-        centre.z > 1
-      )
-        frame(visible);
-    }
-    clearTimeout(occlusionTimer);
-    reveal();
+    appearance();
   }
   function visibility(ids, on) {
     for (const id of ids) on ? hidden.delete(id) : hidden.add(id);
-    reveal();
+    appearance();
   }
   function boxFor(ids) {
     const box = new THREE.Box3();
@@ -197,10 +141,6 @@ export async function makeViewer(container, catalog, events) {
   controls.addEventListener("change", () => {
     draw();
     if (!presetChange) events.view("custom");
-    if (selected.size) {
-      clearTimeout(occlusionTimer);
-      occlusionTimer = setTimeout(reveal, 100);
-    }
   });
   function resize() {
     const { width, height } = container.getBoundingClientRect();
@@ -209,7 +149,6 @@ export async function makeViewer(container, catalog, events) {
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     draw();
-    if (selected.size) reveal();
   }
   resize();
   new ResizeObserver(resize).observe(container);
@@ -242,9 +181,7 @@ export async function makeViewer(container, catalog, events) {
       camera,
     );
     const hit = pick.intersectObjects(
-      [...meshes.values()].filter(
-        (m) => m.visible && !faded.has(m.userData.structure),
-      ),
+      [...meshes.values()].filter((mesh) => mesh.visible),
       false,
     )[0];
     events.pick(hit?.object.userData.structure ?? null);

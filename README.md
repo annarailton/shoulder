@@ -2,7 +2,7 @@
 
 A local Three.js atlas of the right shoulder, chest and upper limb. Run `npm ci` and `npm run dev`, then open the local URL printed by Vite. `npm run build` creates a self-contained static site in `dist/`. Model files and notes are served locally.
 
-Drag to orbit, right-drag to pan and scroll to zoom. On touchscreens use one finger to orbit and two to pan or zoom. Select a surface or search English and Latin names. Selecting a covered structure temporarily fades intervening surfaces. Eye toggles control lasting visibility. Select **Hidden** to restore individual structures. **Frame** brings a selected part into close view. **Full limb** includes the hand skeleton.
+Drag to orbit, right-drag to pan and scroll to zoom. On touchscreens use one finger to orbit and two to pan or zoom. Select a surface or search English and Latin names. Selection changes the structure’s colour. To uncover it, hide the overlying anatomy with the eye toggles in the left-hand list. Select **Hidden** to restore individual structures. **Frame** brings a selected part into close view. **Full limb** includes the hand skeleton.
 
 ## Geometry and learning content
 
