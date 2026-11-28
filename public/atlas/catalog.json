@@ -1650,6 +1650,15 @@
       "parent": "pectoralis"
     },
     {
+      "id": "Abductor_pollicis_longus.r",
+      "layer": "muscles",
+      "name": "Abductor pollicis longus",
+      "latin": "Musculus abductor pollicis longus",
+      "action": "Draws the thumb away from the hand at the base of the thumb.",
+      "attachments": "Back of the radius, ulna and adjoining interosseous membrane to the base of the first metacarpal.",
+      "parent": ""
+    },
+    {
       "id": "Acromial_part_of_deltoid_muscle.r",
       "layer": "muscles",
       "name": "Middle deltoid",
@@ -1683,6 +1692,15 @@
       "latin": "Musculus brachialis",
       "action": "Bends the elbow with the palm facing either up or down.",
       "attachments": "Distal anterior humerus to the coronoid process and tuberosity of the ulna.",
+      "parent": ""
+    },
+    {
+      "id": "Brachioradialis_muscle.r",
+      "layer": "muscles",
+      "name": "Brachioradialis",
+      "latin": "Musculus brachioradialis",
+      "action": "Bends the elbow, particularly with the thumb pointing up.",
+      "attachments": "Lateral supracondylar ridge of the humerus to the distal radius, just above its styloid process.",
       "parent": ""
     },
     {
@@ -1720,6 +1738,141 @@
       "action": "Elevates the shoulder girdle and assists upward rotation.",
       "attachments": "Occiput and nuchal ligament to the lateral clavicle.",
       "parent": "trapezius"
+    },
+    {
+      "id": "Extensor_carpi_radialis_brevis.r",
+      "layer": "muscles",
+      "name": "Extensor carpi radialis brevis",
+      "latin": "Musculus extensor carpi radialis brevis",
+      "action": "Straightens and steadies the wrist during gripping.",
+      "attachments": "Lateral epicondyle to the back of the base of the third metacarpal.",
+      "parent": ""
+    },
+    {
+      "id": "Extensor_carpi_radialis_longus.r",
+      "layer": "muscles",
+      "name": "Extensor carpi radialis longus",
+      "latin": "Musculus extensor carpi radialis longus",
+      "action": "Straightens the wrist and draws the hand towards the thumb side.",
+      "attachments": "Lateral supracondylar ridge to the back of the base of the second metacarpal.",
+      "parent": ""
+    },
+    {
+      "id": "Extensor_digiti_minimi.r",
+      "layer": "muscles",
+      "name": "Extensor digiti minimi",
+      "latin": "Musculus extensor digiti minimi",
+      "action": "Helps straighten the little finger independently.",
+      "attachments": "Common extensor origin on the lateral epicondyle to the little finger's extensor expansion.",
+      "parent": ""
+    },
+    {
+      "id": "Extensor_digitorum.r",
+      "layer": "muscles",
+      "name": "Extensor digitorum",
+      "latin": "Musculus extensor digitorum",
+      "action": "Straightens the four fingers through their extensor expansions and assists wrist extension.",
+      "attachments": "Lateral epicondyle to the extensor expansions on the backs of digits 2–5.",
+      "parent": ""
+    },
+    {
+      "id": "Extensor_indicis.r",
+      "layer": "muscles",
+      "name": "Extensor indicis",
+      "latin": "Musculus extensor indicis",
+      "action": "Helps straighten the index finger independently.",
+      "attachments": "Distal posterior ulna and adjoining interosseous membrane to the index finger's extensor expansion.",
+      "parent": ""
+    },
+    {
+      "id": "Extensor_pollicis_brevis.r",
+      "layer": "muscles",
+      "name": "Extensor pollicis brevis",
+      "latin": "Musculus extensor pollicis brevis",
+      "action": "Straightens the thumb at its knuckle.",
+      "attachments": "Posterior radius and adjoining interosseous membrane to the base of the thumb's proximal phalanx.",
+      "parent": ""
+    },
+    {
+      "id": "Extensor_pollicis_longus.r",
+      "layer": "muscles",
+      "name": "Extensor pollicis longus",
+      "latin": "Musculus extensor pollicis longus",
+      "action": "Straightens the tip of the thumb.",
+      "attachments": "Posterior ulna and adjoining interosseous membrane to the base of the thumb's distal phalanx.",
+      "parent": ""
+    },
+    {
+      "id": "Flexor_carpi_radialis.r",
+      "layer": "muscles",
+      "name": "Flexor carpi radialis",
+      "latin": "Musculus flexor carpi radialis",
+      "action": "Bends the wrist and draws the hand towards the thumb side.",
+      "attachments": "Medial epicondyle to the base of the second metacarpal, often with a slip to the third.",
+      "parent": ""
+    },
+    {
+      "id": "Flexor_digitorum_profundus.r",
+      "layer": "muscles",
+      "name": "Flexor digitorum profundus",
+      "latin": "Musculus flexor digitorum profundus",
+      "action": "Bends the fingertips at their end joints, as when gripping an object.",
+      "attachments": "Anterior and medial ulna and adjoining interosseous membrane to the bases of the distal phalanges of digits 2–5.",
+      "parent": ""
+    },
+    {
+      "id": "Flexor_digitorum_superficialis_humero-ulnar_head.r",
+      "layer": "muscles",
+      "name": "Humeroulnar head of flexor digitorum superficialis",
+      "latin": "Caput humeroulnare musculi flexoris digitorum superficialis",
+      "action": "Helps bend the middle joints of the four fingers.",
+      "attachments": "Medial epicondyle and coronoid process to the sides of the middle phalanges of digits 2–5 via the muscle's tendons.",
+      "parent": "flexor-digitorum-superficialis"
+    },
+    {
+      "id": "Flexor_digitorum_superficialis_radial_head.r",
+      "layer": "muscles",
+      "name": "Radial head of flexor digitorum superficialis",
+      "latin": "Caput radiale musculi flexoris digitorum superficialis",
+      "action": "Helps bend the middle joints of the four fingers.",
+      "attachments": "Anterior radius to the sides of the middle phalanges of digits 2–5 via the muscle's tendons.",
+      "parent": "flexor-digitorum-superficialis"
+    },
+    {
+      "id": "Flexor_pollicis_longus.r",
+      "layer": "muscles",
+      "name": "Flexor pollicis longus",
+      "latin": "Musculus flexor pollicis longus",
+      "action": "Bends the tip of the thumb.",
+      "attachments": "Anterior radius and adjoining interosseous membrane to the base of the distal phalanx of the thumb.",
+      "parent": ""
+    },
+    {
+      "id": "Humeral_head_of_extensor_carpi_ulnaris.r",
+      "layer": "muscles",
+      "name": "Humeral head of extensor carpi ulnaris",
+      "latin": "Caput humerale musculi extensoris carpi ulnaris",
+      "action": "Works with the ulnar head to straighten the wrist and draw it towards the little finger.",
+      "attachments": "Lateral epicondyle to the base of the fifth metacarpal via the shared tendon.",
+      "parent": "extensor-carpi-ulnaris"
+    },
+    {
+      "id": "Humeral_head_of_flexor_carpi_ulnaris.r",
+      "layer": "muscles",
+      "name": "Humeral head of flexor carpi ulnaris",
+      "latin": "Caput humerale musculi flexoris carpi ulnaris",
+      "action": "Works with the ulnar head to bend the wrist and draw it towards the little finger.",
+      "attachments": "Medial epicondyle to the pisiform via the shared tendon.",
+      "parent": "flexor-carpi-ulnaris"
+    },
+    {
+      "id": "Humeral_head_of_pronator_teres.r",
+      "layer": "muscles",
+      "name": "Humeral head of pronator teres",
+      "latin": "Caput humerale musculi pronatoris teretis",
+      "action": "Works with the ulnar head to turn the palm down.",
+      "attachments": "Medial epicondyle of the humerus to the lateral surface of the mid-radius.",
+      "parent": "pronator-teres"
     },
     {
       "id": "Infraspinatus_muscle.r",
@@ -1785,12 +1938,30 @@
       "parent": "triceps"
     },
     {
+      "id": "Palmaris_longus_muscle.r",
+      "layer": "muscles",
+      "name": "Palmaris longus",
+      "latin": "Musculus palmaris longus",
+      "action": "Tenses the palmar fascia and weakly bends the wrist.",
+      "attachments": "Medial epicondyle to the flexor retinaculum and palmar aponeurosis.",
+      "parent": ""
+    },
+    {
       "id": "Pectoralis_minor_muscle.r",
       "layer": "muscles",
       "name": "Pectoralis minor",
       "latin": "Musculus pectoralis minor",
       "action": "Draws the scapula forwards and downwards against the chest.",
       "attachments": "Ribs 3–5 to the coracoid process.",
+      "parent": ""
+    },
+    {
+      "id": "Pronator_quadratus.r",
+      "layer": "muscles",
+      "name": "Pronator quadratus",
+      "latin": "Musculus pronator quadratus",
+      "action": "Turns the forearm palm down and holds the distal radius and ulna together during rotation.",
+      "attachments": "Front of the distal ulna to the front of the distal radius.",
       "parent": ""
     },
     {
@@ -1866,6 +2037,15 @@
       "parent": ""
     },
     {
+      "id": "Supinator.r",
+      "layer": "muscles",
+      "name": "Supinator",
+      "latin": "Musculus supinator",
+      "action": "Turns the forearm palm up by rotating the radius.",
+      "attachments": "Lateral epicondyle, nearby elbow ligaments and the supinator crest of the ulna to the proximal radius.",
+      "parent": ""
+    },
+    {
       "id": "Supraspinatus_muscle.r",
       "layer": "muscles",
       "name": "Supraspinatus",
@@ -1902,6 +2082,33 @@
       "parent": "trapezius"
     },
     {
+      "id": "Ulnar_head_of_extensor_carpi_ulnaris.r",
+      "layer": "muscles",
+      "name": "Ulnar head of extensor carpi ulnaris",
+      "latin": "Caput ulnare musculi extensoris carpi ulnaris",
+      "action": "Works with the humeral head to straighten the wrist and draw it towards the little finger.",
+      "attachments": "Posterior ulna to the base of the fifth metacarpal via the shared tendon.",
+      "parent": "extensor-carpi-ulnaris"
+    },
+    {
+      "id": "Ulnar_head_of_flexor_carpi_ulnaris.r",
+      "layer": "muscles",
+      "name": "Ulnar head of flexor carpi ulnaris",
+      "latin": "Caput ulnare musculi flexoris carpi ulnaris",
+      "action": "Works with the humeral head to bend the wrist and draw it towards the little finger.",
+      "attachments": "Olecranon and posterior border of the ulna to the pisiform via the shared tendon.",
+      "parent": "flexor-carpi-ulnaris"
+    },
+    {
+      "id": "Ulnar_head_of_pronator_teres.r",
+      "layer": "muscles",
+      "name": "Ulnar head of pronator teres",
+      "latin": "Caput ulnare musculi pronatoris teretis",
+      "action": "Works with the humeral head to turn the palm down.",
+      "attachments": "Coronoid process of the ulna to the lateral surface of the mid-radius.",
+      "parent": "pronator-teres"
+    },
+    {
       "id": "Bicipital_aponeurosis.r",
       "layer": "tendons-fascia",
       "name": "Bicipital aponeurosis",
@@ -1917,6 +2124,24 @@
       "latin": "Tendo musculi bicipitis brachii",
       "action": "Transfers biceps force to the radius to bend the elbow and turn the palm upwards.",
       "attachments": "Biceps brachii to the radial tuberosity.",
+      "parent": ""
+    },
+    {
+      "id": "Common_tendon_of_extensor_carpi_ulnaris.r",
+      "layer": "tendons-fascia",
+      "name": "Extensor carpi ulnaris tendon",
+      "latin": "Tendo musculi extensoris carpi ulnaris",
+      "action": "Transmits the pull of the two muscle heads to the little-finger side of the hand.",
+      "attachments": "Extensor carpi ulnaris to the base of the fifth metacarpal.",
+      "parent": ""
+    },
+    {
+      "id": "Common_tendon_of_flexor_carpi_ulnaris.r",
+      "layer": "tendons-fascia",
+      "name": "Flexor carpi ulnaris tendon",
+      "latin": "Tendo musculi flexoris carpi ulnaris",
+      "action": "Transmits the pull of the two muscle heads to the wrist.",
+      "attachments": "Flexor carpi ulnaris to the pisiform.",
       "parent": ""
     },
     {
@@ -2130,6 +2355,34 @@
       "latin": "Bursa subacromialis et subdeltoidea",
       "action": "Allows the cuff and deltoid to glide against one another as the arm rises.",
       "attachments": "",
+      "parent": ""
+    },
+    "pronator-teres": {
+      "name": "Pronator teres",
+      "latin": "Musculus pronator teres",
+      "action": "Turns the forearm palm down and assists elbow flexion.",
+      "attachments": "Medial epicondyle of the humerus and coronoid process of the ulna to the outer surface of the mid-radius.",
+      "parent": ""
+    },
+    "flexor-digitorum-superficialis": {
+      "name": "Flexor digitorum superficialis",
+      "latin": "Musculus flexor digitorum superficialis",
+      "action": "Bends the middle joints of the four fingers and assists bending at the knuckles and wrist.",
+      "attachments": "Medial epicondyle, coronoid process and anterior radius to the middle phalanges of digits 2–5.",
+      "parent": ""
+    },
+    "flexor-carpi-ulnaris": {
+      "name": "Flexor carpi ulnaris",
+      "latin": "Musculus flexor carpi ulnaris",
+      "action": "Bends the wrist and draws the hand towards the little-finger side.",
+      "attachments": "Medial epicondyle and upper ulna to the pisiform, with ligamentous continuations to the hook of hamate and fifth metacarpal.",
+      "parent": ""
+    },
+    "extensor-carpi-ulnaris": {
+      "name": "Extensor carpi ulnaris",
+      "latin": "Musculus extensor carpi ulnaris",
+      "action": "Straightens the wrist and draws the hand towards the little-finger side.",
+      "attachments": "Lateral epicondyle and posterior ulna to the base of the fifth metacarpal.",
       "parent": ""
     }
   },

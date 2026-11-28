@@ -78,6 +78,43 @@ Body_of_sternum|Body of sternum|Corpus sterni|Forms the central breastbone and s
 Manubrium_of_sternum|Manubrium|Manubrium sterni|Connects the clavicles and upper ribs to the sternum.
 Xiphoid_process|Xiphoid process|Processus xiphoideus|Provides attachment for the diaphragm and abdominal wall at the lower tip of the sternum.
 """)
+families.update(
+    table("""
+pronator-teres|Pronator teres|Musculus pronator teres|Turns the forearm palm down and assists elbow flexion.|Medial epicondyle of the humerus and coronoid process of the ulna to the outer surface of the mid-radius.
+flexor-digitorum-superficialis|Flexor digitorum superficialis|Musculus flexor digitorum superficialis|Bends the middle joints of the four fingers and assists bending at the knuckles and wrist.|Medial epicondyle, coronoid process and anterior radius to the middle phalanges of digits 2–5.
+flexor-carpi-ulnaris|Flexor carpi ulnaris|Musculus flexor carpi ulnaris|Bends the wrist and draws the hand towards the little-finger side.|Medial epicondyle and upper ulna to the pisiform, with ligamentous continuations to the hook of hamate and fifth metacarpal.
+extensor-carpi-ulnaris|Extensor carpi ulnaris|Musculus extensor carpi ulnaris|Straightens the wrist and draws the hand towards the little-finger side.|Lateral epicondyle and posterior ulna to the base of the fifth metacarpal.
+""")
+)
+named.update(
+    table("""
+Brachioradialis_muscle|Brachioradialis|Musculus brachioradialis|Bends the elbow, particularly with the thumb pointing up.|Lateral supracondylar ridge of the humerus to the distal radius, just above its styloid process.
+Humeral_head_of_pronator_teres|Humeral head of pronator teres|Caput humerale musculi pronatoris teretis|Works with the ulnar head to turn the palm down.|Medial epicondyle of the humerus to the lateral surface of the mid-radius.|pronator-teres
+Ulnar_head_of_pronator_teres|Ulnar head of pronator teres|Caput ulnare musculi pronatoris teretis|Works with the humeral head to turn the palm down.|Coronoid process of the ulna to the lateral surface of the mid-radius.|pronator-teres
+Pronator_quadratus|Pronator quadratus|Musculus pronator quadratus|Turns the forearm palm down and holds the distal radius and ulna together during rotation.|Front of the distal ulna to the front of the distal radius.
+Supinator|Supinator|Musculus supinator|Turns the forearm palm up by rotating the radius.|Lateral epicondyle, nearby elbow ligaments and the supinator crest of the ulna to the proximal radius.
+Flexor_carpi_radialis|Flexor carpi radialis|Musculus flexor carpi radialis|Bends the wrist and draws the hand towards the thumb side.|Medial epicondyle to the base of the second metacarpal, often with a slip to the third.
+Palmaris_longus_muscle|Palmaris longus|Musculus palmaris longus|Tenses the palmar fascia and weakly bends the wrist.|Medial epicondyle to the flexor retinaculum and palmar aponeurosis.
+Humeral_head_of_flexor_carpi_ulnaris|Humeral head of flexor carpi ulnaris|Caput humerale musculi flexoris carpi ulnaris|Works with the ulnar head to bend the wrist and draw it towards the little finger.|Medial epicondyle to the pisiform via the shared tendon.|flexor-carpi-ulnaris
+Ulnar_head_of_flexor_carpi_ulnaris|Ulnar head of flexor carpi ulnaris|Caput ulnare musculi flexoris carpi ulnaris|Works with the humeral head to bend the wrist and draw it towards the little finger.|Olecranon and posterior border of the ulna to the pisiform via the shared tendon.|flexor-carpi-ulnaris
+Flexor_digitorum_superficialis_humero-ulnar_head|Humeroulnar head of flexor digitorum superficialis|Caput humeroulnare musculi flexoris digitorum superficialis|Helps bend the middle joints of the four fingers.|Medial epicondyle and coronoid process to the sides of the middle phalanges of digits 2–5 via the muscle's tendons.|flexor-digitorum-superficialis
+Flexor_digitorum_superficialis_radial_head|Radial head of flexor digitorum superficialis|Caput radiale musculi flexoris digitorum superficialis|Helps bend the middle joints of the four fingers.|Anterior radius to the sides of the middle phalanges of digits 2–5 via the muscle's tendons.|flexor-digitorum-superficialis
+Flexor_digitorum_profundus|Flexor digitorum profundus|Musculus flexor digitorum profundus|Bends the fingertips at their end joints, as when gripping an object.|Anterior and medial ulna and adjoining interosseous membrane to the bases of the distal phalanges of digits 2–5.
+Flexor_pollicis_longus|Flexor pollicis longus|Musculus flexor pollicis longus|Bends the tip of the thumb.|Anterior radius and adjoining interosseous membrane to the base of the distal phalanx of the thumb.
+Extensor_carpi_radialis_longus|Extensor carpi radialis longus|Musculus extensor carpi radialis longus|Straightens the wrist and draws the hand towards the thumb side.|Lateral supracondylar ridge to the back of the base of the second metacarpal.
+Extensor_carpi_radialis_brevis|Extensor carpi radialis brevis|Musculus extensor carpi radialis brevis|Straightens and steadies the wrist during gripping.|Lateral epicondyle to the back of the base of the third metacarpal.
+Extensor_digitorum|Extensor digitorum|Musculus extensor digitorum|Straightens the four fingers through their extensor expansions and assists wrist extension.|Lateral epicondyle to the extensor expansions on the backs of digits 2–5.
+Extensor_digiti_minimi|Extensor digiti minimi|Musculus extensor digiti minimi|Helps straighten the little finger independently.|Common extensor origin on the lateral epicondyle to the little finger's extensor expansion.
+Humeral_head_of_extensor_carpi_ulnaris|Humeral head of extensor carpi ulnaris|Caput humerale musculi extensoris carpi ulnaris|Works with the ulnar head to straighten the wrist and draw it towards the little finger.|Lateral epicondyle to the base of the fifth metacarpal via the shared tendon.|extensor-carpi-ulnaris
+Ulnar_head_of_extensor_carpi_ulnaris|Ulnar head of extensor carpi ulnaris|Caput ulnare musculi extensoris carpi ulnaris|Works with the humeral head to straighten the wrist and draw it towards the little finger.|Posterior ulna to the base of the fifth metacarpal via the shared tendon.|extensor-carpi-ulnaris
+Abductor_pollicis_longus|Abductor pollicis longus|Musculus abductor pollicis longus|Draws the thumb away from the hand at the base of the thumb.|Back of the radius, ulna and adjoining interosseous membrane to the base of the first metacarpal.
+Extensor_pollicis_brevis|Extensor pollicis brevis|Musculus extensor pollicis brevis|Straightens the thumb at its knuckle.|Posterior radius and adjoining interosseous membrane to the base of the thumb's proximal phalanx.
+Extensor_pollicis_longus|Extensor pollicis longus|Musculus extensor pollicis longus|Straightens the tip of the thumb.|Posterior ulna and adjoining interosseous membrane to the base of the thumb's distal phalanx.
+Extensor_indicis|Extensor indicis|Musculus extensor indicis|Helps straighten the index finger independently.|Distal posterior ulna and adjoining interosseous membrane to the index finger's extensor expansion.
+Common_tendon_of_flexor_carpi_ulnaris|Flexor carpi ulnaris tendon|Tendo musculi flexoris carpi ulnaris|Transmits the pull of the two muscle heads to the wrist.|Flexor carpi ulnaris to the pisiform.
+Common_tendon_of_extensor_carpi_ulnaris|Extensor carpi ulnaris tendon|Tendo musculi extensoris carpi ulnaris|Transmits the pull of the two muscle heads to the little-finger side of the hand.|Extensor carpi ulnaris to the base of the fifth metacarpal.
+""")
+)
 named.update(
     table("""
 Acromioclavicular_capsule|Acromioclavicular joint capsule|Capsula articularis articulationis acromioclavicularis|Encloses the small joint that allows the scapula to adjust relative to the clavicle.|Articular margins of the acromion and outer clavicle.
