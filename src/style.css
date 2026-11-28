@@ -49,13 +49,11 @@ svg {
   display: block;
   flex-shrink: 0;
 }
-h1,
 h2,
 h3,
 p {
   margin: 0;
 }
-h1,
 h2,
 .brand,
 .structure-title {
@@ -76,7 +74,6 @@ h2,
 .text-button,
 .row,
 .chip,
-.view-label,
 .search,
 .tabs,
 .presets,
@@ -317,35 +314,6 @@ canvas {
 canvas:active {
   cursor: grabbing;
 }
-.stage-head {
-  position: absolute;
-  top: 26px;
-  left: 30px;
-  right: 22px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  pointer-events: none;
-}
-.stage-head button {
-  pointer-events: auto;
-}
-h1 {
-  font-size: clamp(30px, 3vw, 45px);
-  line-height: 1.1;
-}
-.view-label {
-  font-size: 12px;
-  color: var(--sub);
-  gap: 7px;
-  margin-top: 8px;
-}
-.live-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #638c70;
-}
 .camera-bar,
 .presets,
 .chip {
@@ -561,16 +529,10 @@ dialog a {
   aside.open {
     display: flex;
   }
-  .stage-head {
-    left: 16px;
+  #drawer-open {
+    position: absolute;
     right: 12px;
     top: 14px;
-  }
-  .stage-head h1 {
-    font-size: 29px;
-  }
-  .view-label {
-    margin-top: 4px;
   }
   .camera-bar {
     right: 10px;

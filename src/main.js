@@ -105,18 +105,9 @@ async function start() {
       if (row) row.scrollIntoView({ block: "nearest" });
     }
   }
-  const viewNames = {
-    home: "Anterior oblique view",
-    front: "Anterior view",
-    back: "Posterior view",
-    side: "Left lateral view",
-    full: "Full limb view",
-    custom: "Free view",
-  };
   view = await makeViewer($("#viewport"), catalog, {
     pick: (id) => choose(id),
     view: (name) => {
-      $("#view-name").textContent = viewNames[name];
       for (const b of document.querySelectorAll("[data-view]"))
         b.setAttribute("aria-pressed", String(b.dataset.view === name));
     },
