@@ -205,7 +205,8 @@ aside {
   padding-right: 8px;
 }
 .tree-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 25px minmax(0, 1fr) auto;
   align-items: center;
   min-height: 31px;
   border-radius: 6px;
@@ -254,7 +255,6 @@ aside {
   border-radius: 5px;
 }
 .tree-label {
-  flex: 1;
   min-width: 0;
   text-align: left;
   border-radius: 5px;
@@ -269,7 +269,7 @@ aside {
   padding-left: 34px;
 }
 .tree-row.leaf .tree-label {
-  padding-left: 23px;
+  grid-column: 2;
 }
 .eye {
   color: #707e74;
