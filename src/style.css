@@ -200,6 +200,13 @@ aside {
 .layer {
   margin-bottom: 3px;
 }
+.layer-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 2ch;
+  align-items: center;
+  gap: 4px;
+  padding-right: 8px;
+}
 .tree-row {
   display: flex;
   align-items: center;
@@ -222,8 +229,8 @@ aside {
   border-radius: 6px;
   padding: 4px 8px;
 }
-.layer-head .qty {
-  margin-left: auto;
+.layer-header .qty {
+  text-align: right;
 }
 .swatch {
   display: inline-block;

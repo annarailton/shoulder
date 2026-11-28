@@ -67,7 +67,12 @@ async function start() {
     "tendons-fascia",
     "bursae",
   ];
-  const layers = order.map((id) => catalog.layers.find((l) => l.id === id));
+  const layers = order.map((id) => ({
+    ...catalog.layers.find((layer) => layer.id === id),
+    ids: catalog.entries
+      .filter((entry) => entry.layer === id)
+      .map((entry) => entry.id),
+  }));
   const expanded = new Set(["muscles"]);
   const collapsedMatches = new Set();
   let selected = null;
@@ -116,9 +121,10 @@ async function start() {
         b.setAttribute("aria-pressed", String(b.dataset.view === name));
     },
   });
-  function visibility(id) {
-    const ids = items.get(id).ids;
-    const show = ids.every((i) => view.hidden.has(i));
+  function allHidden(ids) {
+    return ids.every((id) => view.hidden.has(id));
+  }
+  function visibility(ids, show = allHidden(ids)) {
     view.visibility(ids, show);
     detail();
     tree();
@@ -132,7 +138,7 @@ async function start() {
     }
     const entry = items.get(selected);
     const layer = layers.find((l) => l.id === entry.layer);
-    const isHidden = entry.ids.every((i) => view.hidden.has(i));
+    const isHidden = allHidden(entry.ids);
     panel.innerHTML =
       '<div class="detail-category"><i class="swatch" style="background:' +
       layer.color +
@@ -168,7 +174,7 @@ async function start() {
   $("#detail").onclick = (e) => {
     const action = e.target.closest("button")?.dataset.action;
     if (action === "close") choose(null);
-    if (action === "visibility") visibility(selected);
+    if (action === "visibility") visibility(items.get(selected).ids);
     if (action === "frame")
       view.frame(items.get(selected).ids.filter((i) => !view.hidden.has(i)));
   };
@@ -197,17 +203,26 @@ async function start() {
       "</span>"
     );
   }
+  function eyeButton(entry, group = false) {
+    const allOff = allHidden(entry.ids);
+    const partial = !allOff && entry.ids.some((id) => view.hidden.has(id));
+    const restore = allOff || (group && hiddenOnly);
+    const name = group ? "all " + entry.name.toLowerCase() : entry.name;
+    const label = esc((restore ? "Restore " : "Hide ") + name);
+    const style = partial ? "eye mixed" : "eye";
+    const action = group ? "layer-toggle" : "toggle";
+    return `<button class="${style}" data-${action}="${esc(entry.id)}"
+      title="${label}" aria-label="${label}">${icon(restore ? "off" : "eye")}</button>`;
+  }
   function row(e, child, open = false) {
     const id = esc(e.id),
       name = esc(e.name);
-    const allOff = e.ids.every((i) => view.hidden.has(i));
-    const partial = !allOff && e.ids.some((i) => view.hidden.has(i));
     return (
       '<div class="tree-row ' +
       (child ? "child " : "") +
       (e.family ? "" : "leaf ") +
       (selected === e.id ? "active " : "") +
-      (allOff ? "off" : "") +
+      (allHidden(e.ids) ? "off" : "") +
       '">' +
       (e.family
         ? '<button class="toggle-branch" data-branch="' +
@@ -227,19 +242,8 @@ async function start() {
       '">' +
       name +
       "</button>" +
-      '<button class="eye ' +
-      (partial ? "mixed" : "") +
-      '" data-toggle="' +
-      id +
-      '" title="' +
-      (allOff ? "Restore " : "Hide ") +
-      name +
-      '" aria-label="' +
-      (allOff ? "Restore " : "Hide ") +
-      name +
-      '">' +
-      icon(allOff ? "off" : "eye") +
-      "</button></div>"
+      eyeButton(e) +
+      "</div>"
     );
   }
   function isOpen(id) {
@@ -277,7 +281,7 @@ async function start() {
       if (!count) continue;
       const opened = isOpen(layer.id);
       markup +=
-        '<div class="layer"><button class="layer-head" data-branch="' +
+        '<div class="layer"><div class="layer-header"><button class="layer-head" data-branch="' +
         layer.id +
         '" aria-expanded="' +
         opened +
@@ -287,9 +291,11 @@ async function start() {
         layer.color +
         '"></i>' +
         esc(layer.name) +
+        "</button>" +
+        eyeButton(layer, true) +
         '<span class="qty">' +
         count +
-        "</span></button>" +
+        "</span></div>" +
         (opened ? rows : "") +
         "</div>";
     }
@@ -322,7 +328,11 @@ async function start() {
       tree();
     }
     if (b.dataset.select) choose(b.dataset.select, true);
-    if (b.dataset.toggle) visibility(b.dataset.toggle);
+    if (b.dataset.toggle) visibility(items.get(b.dataset.toggle).ids);
+    if (b.dataset.layerToggle) {
+      const layer = layers.find((layer) => layer.id === b.dataset.layerToggle);
+      visibility(layer.ids, hiddenOnly || allHidden(layer.ids));
+    }
   };
   $("#search").oninput = (e) => {
     query = e.target.value.trim().toLowerCase();
