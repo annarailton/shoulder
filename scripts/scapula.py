@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
-# Order corresponds to the byte values in the per-triangle surface annotation.
+# The annotation stores one signed field per landmark, in the order below.
 REGIONS = [
     (
         "remainder",
@@ -63,18 +63,25 @@ REGIONS = [
 ]
 
 
-def split_fossa_contour(decoded, labels):
-    """Cut across bone triangles wherever the annotated surface contour crosses an edge."""
-    field = memoryview(
-        gzip.decompress((HERE / "infraspinous-contour.bin.gz").read_bytes())
+def split_surface_contours(decoded):
+    """Cut the bone surface along each landmark's interpolated zero contour."""
+    contours = memoryview(
+        gzip.decompress((HERE / "scapula-contours.bin.gz").read_bytes())
     ).cast("b")
-    assert len(field) == len(decoded["positions"]) and 0 not in field
+    count = len(decoded["positions"])
+    if len(contours) != count * (len(REGIONS) - 1) or 0 in contours:
+        raise ValueError("Invalid scapular contour annotation")
+    fields = {
+        region: contours[(region - 1) * count : region * count]
+        for region in range(1, len(REGIONS))
+    }
     intersections = {}
     groups = [[] for _ in REGIONS]
 
-    def intersection(i, j):
-        edge = tuple(sorted((i, j)))
+    def intersection(i, j, region):
+        edge = (region, min(i, j), max(i, j))
         if edge not in intersections:
+            field = fields[region]
             t = field[i] / (field[i] - field[j])
             intersections[edge] = len(decoded["positions"])
             for key in ("positions", "normals"):
@@ -86,17 +93,25 @@ def split_fossa_contour(decoded, labels):
                 values.append(point)
         return intersections[edge]
 
-    for face, label in enumerate(labels):
-        triangle = decoded["indices"][3 * face : 3 * face + 3]
-        if label not in (0, 5):
-            groups[label].extend(triangle)
+    for offset in range(0, len(decoded["indices"]), 3):
+        triangle = decoded["indices"][offset : offset + 3]
+        regions = [
+            region
+            for region, field in fields.items()
+            if any(field[i] > 0 for i in triangle)
+        ]
+        if not regions:
+            groups[0].extend(triangle)
             continue
-        polygons = {0: [], 5: []}
+        # Landmark contours are disjoint on this source mesh.
+        (region,) = regions
+        field = fields[region]
+        polygons = {0: [], region: []}
         for i, j in zip(triangle, triangle[1:] + triangle[:1]):
             inside = field[i] > 0
-            polygons[5 if inside else 0].append(i)
+            polygons[region if inside else 0].append(i)
             if inside != (field[j] > 0):
-                crossing = intersection(i, j)
+                crossing = intersection(i, j, region)
                 for polygon in polygons.values():
                     polygon.append(crossing)
         for region, polygon in polygons.items():
@@ -117,8 +132,6 @@ def partition(gltf, node, path, binary):
         != "7f6f4e4bc2530d3bbc20243d8759d6992a19f28d8f68e7b6621dbd3cce51921d"
     ):
         raise ValueError("Scapula topology differs from the annotated atlas release")
-    labels = gzip.decompress((HERE / "scapula-surface.bin.gz").read_bytes())
-    assert len(labels) * 3 == len(indices) and set(labels) == set(range(len(REGIONS)))
 
     def accessor(values, component, shape, fmt, target):
         binary.extend(bytes(-len(binary) % 4))
@@ -142,9 +155,7 @@ def partition(gltf, node, path, binary):
         return len(gltf["accessors"]) - 1
 
     parts = []
-    for faces, (slug, *_) in zip(
-        split_fossa_contour(decoded, labels), REGIONS, strict=True
-    ):
+    for faces, (slug, *_) in zip(split_surface_contours(decoded), REGIONS, strict=True):
         originals = list(dict.fromkeys(faces))
         local = {v: i for i, v in enumerate(originals)}
         primitive = dict(gltf["meshes"][node["mesh"]]["primitives"][0])
