@@ -338,10 +338,10 @@ for group in manifest["groups"]:
             parts = scapula.partition(gltf, node, source / group["file"], payload)
             for (part, mesh), region in zip(parts, scapula.REGIONS, strict=True):
                 _, name, latin, action, attachments, aliases = region
-                entries.append(dict(
-                    id=part["name"], layer=layer, aliases=aliases,
-                    **note(name, latin, action, attachments, raw),
-                ))
+                info = entry if part["name"] == raw else dict(
+                    aliases=aliases, **note(name, latin, action, attachments, raw)
+                )
+                entries.append(dict(id=part["name"], layer=layer, **info))
                 nodes.append({**part, "mesh": len(meshes)})
                 meshes.append(mesh)
             gltf["buffers"][0]["byteLength"] = len(payload)

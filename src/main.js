@@ -51,10 +51,12 @@ async function start() {
   );
   for (const [id, family] of Object.entries(catalog.families)) {
     const members = catalog.entries.filter((e) => e.parent === id);
+    const children = members.map((entry) => entry.id);
     items.set(id, {
       ...family,
       id,
-      ids: members.map((e) => e.id),
+      children,
+      ids: items.has(id) ? [id, ...children] : children,
       layer: members[0].layer,
       family: true,
     });
@@ -251,7 +253,7 @@ async function start() {
         rows = "";
       for (const e of roots.filter((r) => r.layer === layer.id)) {
         if (e.family) {
-          const children = e.ids
+          const children = e.children
             .map((id) => items.get(id))
             .filter(
               (c) =>
@@ -259,8 +261,10 @@ async function start() {
                 (matches(e) || matches(c)),
             )
             .sort(sorted);
-          if (!children.length) continue;
-          count += children.length;
+          const ownSurfaceMatches = e.ids.includes(e.id) && matches(e) &&
+            (!hiddenOnly || view.hidden.has(e.id));
+          if (!children.length && !ownSurfaceMatches) continue;
+          count += children.length + Number(ownSurfaceMatches);
           const opened = isOpen(e.id);
           rows += row(e, false, opened);
           if (opened) rows += children.map((c) => row(c, true)).join("");

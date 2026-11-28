@@ -471,14 +471,13 @@
       "parent": ""
     },
     {
-      "id": "Scapula_remainder",
+      "id": "Scapula.r.",
       "layer": "bones",
-      "aliases": "",
-      "name": "Remaining scapular surface",
+      "name": "Scapula",
       "latin": "Scapula",
-      "action": "Includes the blade, spine and borders outside the five labelled regions.",
+      "action": "Carries the shoulder socket and moves over the rib cage to orient the arm.",
       "attachments": "",
-      "parent": "Scapula.r."
+      "parent": ""
     },
     {
       "id": "Scapula_acromion",

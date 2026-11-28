@@ -3,6 +3,7 @@
 import gzip
 import hashlib
 import json
+import math
 import struct
 import subprocess
 from pathlib import Path
@@ -13,9 +14,9 @@ HERE = Path(__file__).resolve().parent
 REGIONS = [
     (
         "remainder",
-        "Remaining scapular surface",
         "Scapula",
-        "Includes the blade, spine and borders outside the five labelled regions.",
+        "Scapula",
+        "",
         "",
         "",
     ),
@@ -62,6 +63,48 @@ REGIONS = [
 ]
 
 
+def split_fossa_contour(decoded, labels):
+    """Cut across bone triangles wherever the annotated surface contour crosses an edge."""
+    field = memoryview(
+        gzip.decompress((HERE / "infraspinous-contour.bin.gz").read_bytes())
+    ).cast("b")
+    assert len(field) == len(decoded["positions"]) and 0 not in field
+    intersections = {}
+    groups = [[] for _ in REGIONS]
+
+    def intersection(i, j):
+        edge = tuple(sorted((i, j)))
+        if edge not in intersections:
+            t = field[i] / (field[i] - field[j])
+            intersections[edge] = len(decoded["positions"])
+            for key in ("positions", "normals"):
+                values = decoded[key]
+                point = [a + t * (b - a) for a, b in zip(values[i], values[j])]
+                if key == "normals":
+                    length = math.hypot(*point)
+                    point = [component / length for component in point]
+                values.append(point)
+        return intersections[edge]
+
+    for face, label in enumerate(labels):
+        triangle = decoded["indices"][3 * face : 3 * face + 3]
+        if label not in (0, 5):
+            groups[label].extend(triangle)
+            continue
+        polygons = {0: [], 5: []}
+        for i, j in zip(triangle, triangle[1:] + triangle[:1]):
+            inside = field[i] > 0
+            polygons[5 if inside else 0].append(i)
+            if inside != (field[j] > 0):
+                crossing = intersection(i, j)
+                for polygon in polygons.values():
+                    polygon.append(crossing)
+        for region, polygon in polygons.items():
+            for k in range(1, len(polygon) - 1):
+                groups[region].extend((polygon[0], polygon[k], polygon[k + 1]))
+    return groups
+
+
 def partition(gltf, node, path, binary):
     """Return child nodes and meshes with tight bounds for picking and framing."""
     decoded = json.loads(
@@ -99,13 +142,9 @@ def partition(gltf, node, path, binary):
         return len(gltf["accessors"]) - 1
 
     parts = []
-    for group, (slug, *_) in enumerate(REGIONS):
-        faces = [
-            v
-            for face, label in enumerate(labels)
-            if label == group
-            for v in indices[3 * face : 3 * face + 3]
-        ]
+    for faces, (slug, *_) in zip(
+        split_fossa_contour(decoded, labels), REGIONS, strict=True
+    ):
         originals = list(dict.fromkeys(faces))
         local = {v: i for i, v in enumerate(originals)}
         primitive = dict(gltf["meshes"][node["mesh"]]["primitives"][0])
@@ -118,7 +157,7 @@ def partition(gltf, node, path, binary):
             },
             indices=accessor([(local[v],) for v in faces], 5123, "SCALAR", "<H", 34963),
         )
-        name = "Scapula_" + slug
+        name = node["name"] if slug == "remainder" else "Scapula_" + slug
         parts.append(({**node, "name": name}, dict(name=name, primitives=[primitive])))
     binary.extend(bytes(-len(binary) % 4))
     return parts
