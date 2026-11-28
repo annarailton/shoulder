@@ -11,7 +11,7 @@ const directions = {
   full: [0.25, 0.04, 1],
 };
 
-export async function makeViewer(container, catalog, events, headers) {
+export async function makeViewer(container, catalog, events) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.setClearColor(0, 0);
@@ -41,7 +41,7 @@ export async function makeViewer(container, catalog, events, headers) {
   const entries = new Map(catalog.entries.map((e) => [e.id, e]));
   const layers = new Map(catalog.layers.map((l) => [l.id, l]));
   const bounds = new Map();
-  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setRequestHeader(headers);
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const files = new Set(catalog.layers.map((layer) => layer.file));
   for (const entry of entries.values()) if (entry.file) files.add(entry.file);
   await Promise.all(

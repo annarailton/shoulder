@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "stage:atlas": "node -e \"require('node:fs').cpSync('public/atlas', 'functions/atlas', { recursive: true })\""
+    "stage:atlas": "node -e \"require('node:fs').copyFileSync('public/atlas/catalog.json', 'functions/catalog.json')\""
   },
   "dependencies": {
     "three": "0.186.1"

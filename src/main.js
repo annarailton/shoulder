@@ -42,9 +42,8 @@ for (const button of document.querySelectorAll('[aria-haspopup="dialog"]')) {
   });
 }
 
-async function start({ getHeaders }) {
-  const headers = await getHeaders();
-  const response = await fetch("/atlas/catalog.json", { headers });
+async function start() {
+  const response = await fetch("/atlas/catalog.json");
   if (!response.ok) throw new Error("The anatomy catalogue could not load.");
   const catalog = await response.json();
   $("#why-description").textContent = catalog.about.description;
@@ -123,7 +122,8 @@ async function start({ getHeaders }) {
   let query = "";
   let view;
   let quizMode = false;
-  const quiz = createQuiz(detail, getHeaders);
+  let quizHeaders = async () => ({});
+  const quiz = createQuiz(detail, () => quizHeaders());
   const canRecord = () => quizMode && selected && items.get(selected).layer !== "metal-work" && quiz.verdict === null;
   function drawer(open) {
     $("#library").classList.toggle("open", open);
@@ -160,7 +160,7 @@ async function start({ getHeaders }) {
       for (const b of document.querySelectorAll("[data-view]"))
         b.setAttribute("aria-pressed", String(b.dataset.view === name));
     },
-  }, headers);
+  });
   function allHidden(ids) {
     return ids.every((id) => view.hidden.has(id));
   }
@@ -440,13 +440,30 @@ async function start({ getHeaders }) {
     tree();
   };
   $("#zoom-in").onclick = () => view.zoom(0.8);
-  $("#quiz-toggle").hidden = false;
-  $("#quiz-toggle").onclick = () => {
-    quizMode = !quizMode;
+  function setQuizMode(enabled) {
+    quizMode = enabled;
     $("#quiz-toggle").setAttribute("aria-pressed", String(quizMode));
     for (const element of document.querySelectorAll(".search, .tabs, #total")) element.hidden = quizMode;
     $("#library h2").textContent = quizMode ? "Layers" : "Structures";
     choose(null);
+  }
+  let requestQuizAccess = () => setQuizMode(true);
+  if (!import.meta.env.DEV) {
+    const { bindQuizSignIn } = await import("./auth.js");
+    requestQuizAccess = bindQuizSignIn({
+      enter(getHeaders) {
+        quizHeaders = getHeaders;
+        setQuizMode(true);
+      },
+      leave() {
+        if (quizMode) setQuizMode(false);
+      },
+    });
+  }
+  $("#quiz-toggle").hidden = false;
+  $("#quiz-toggle").onclick = () => {
+    if (quizMode) setQuizMode(false);
+    else requestQuizAccess();
   };
   $("#zoom-out").onclick = () => view.zoom(1.25);
   $("#home").onclick = () => view.preset("home");
@@ -485,18 +502,8 @@ async function start({ getHeaders }) {
   tree();
   $("#loading").hidden = true;
 }
-if (import.meta.env.DEV) {
-  $(".mast-actions").hidden = false;
-  $("main").hidden = false;
-  openAtlas({ getHeaders: async () => ({}) });
-} else {
-  import("./auth.js").then(({ authenticate }) => authenticate(openAtlas));
-}
-
-function openAtlas(connection) {
-  start(connection).catch((error) => {
-    console.error(error);
-    $("#loading").textContent =
-      "Unable to load the 3D atlas. Check your connection and WebGL, then reload.";
-  });
-}
+start().catch((error) => {
+  console.error(error);
+  $("#loading").textContent =
+    "Unable to load the 3D atlas. Check your connection and WebGL, then reload.";
+});

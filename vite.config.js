@@ -5,8 +5,7 @@ import { audioFormat, gradeRecording, MAX_AUDIO_BYTES } from "./functions/quiz.j
 
 const loopback = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
 
-export default defineConfig(({ command }) => ({
-  publicDir: command === "build" ? false : "public",
+export default defineConfig({
   plugins: [{
     name: "local-spoken-quiz",
     configureServer(server) {
@@ -47,4 +46,4 @@ export default defineConfig(({ command }) => ({
       });
     },
   }],
-}));
+});

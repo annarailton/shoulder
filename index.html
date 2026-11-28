@@ -14,7 +14,7 @@
   <body>
     <header class="mast">
       <div class="brand">Shoulder atlas</div>
-      <div class="mast-actions" hidden>
+      <div class="mast-actions">
         <button id="quiz-toggle" class="text-button" aria-pressed="false" hidden>Quiz mode</button>
         <button
           id="credits"
@@ -34,12 +34,7 @@
         <button id="sign-out" class="text-button" hidden>Sign out</button>
       </div>
     </header>
-    <section id="sign-in-panel" class="sign-in-panel" hidden>
-      <h1>Shoulder atlas</h1>
-      <button id="sign-in" class="text-button" disabled>Sign in with Google</button>
-      <p id="sign-in-status" role="status"></p>
-    </section>
-    <main hidden>
+    <main>
       <aside id="library" aria-label="Structure library">
         <div class="library-top">
           <div class="row">
@@ -161,6 +156,18 @@
       </div>
       <p id="why-description"></p>
       <p id="why-metal-work"></p>
+    </dialog>
+    <dialog id="quiz-sign-in" aria-labelledby="quiz-sign-in-title">
+      <div class="row">
+        <h2 id="quiz-sign-in-title">Sign in to quiz</h2>
+        <form method="dialog">
+          <button class="icon" aria-label="Close sign-in" data-icon="close"></button>
+        </form>
+      </div>
+      <p id="sign-in-status" role="status">Checking sign-in…</p>
+      <div class="detail-tools">
+        <button id="sign-in" class="primary" disabled>Sign in with Google</button>
+      </div>
     </dialog>
     <script type="module" src="/src/main.js"></script>
   </body>

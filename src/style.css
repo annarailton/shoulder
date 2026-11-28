@@ -99,25 +99,8 @@ h2,
 .text-button {
   color: var(--sub);
 }
-.sign-in-panel {
-  width: min(400px, calc(100% - 32px));
-  margin: 12vh auto;
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  text-align: center;
-}
-.sign-in-panel h1 {
-  font: 500 30px Georgia, serif;
-  margin: 0 0 16px;
-}
-.sign-in-panel .text-button {
-  margin: auto;
-  background: var(--green);
-  color: white;
-}
-#sign-in-status:not(:empty) {
-  margin-top: 12px;
+#sign-in-status:empty {
+  display: none;
 }
 #quiz-toggle[aria-pressed="true"] {
   background: #dfebdc;

@@ -7,10 +7,10 @@
     "site": "shoulder-atlas-railton",
     "public": "dist",
     "predeploy": ["npm run build"],
-    "ignore": ["**/.*", "**/node_modules/**", "atlas/**"],
+    "ignore": ["**/.*", "**/node_modules/**"],
     "rewrites": [
       {
-        "source": "{/atlas/**,/api/quiz/grade}",
+        "source": "/api/quiz/grade",
         "function": {
           "functionId": "shoulderApi",
           "region": "europe-west1"
