@@ -1,6 +1,6 @@
 # Shoulder atlas
 
-This is the code for [shoulder.railton.dev](shoulder.railton.dev), a way of me exploring my shoulder injury and learning about the shoulder more generally. 
+This is the code for [shoulder.railton.dev](https://shoulder.railton.dev/), a way of me exploring my shoulder injury and learning about the shoulder more generally. 
 
 - Based off of the Open3DModel upper arm atlas (it was for the right side but I flipped it to left)
 - Built with Three.js 
