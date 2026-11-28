@@ -7,6 +7,8 @@ import struct
 import sys
 from pathlib import Path
 
+import scapula
+
 source = Path(sys.argv[1])
 manifest = json.loads((source / "manifest.json").read_text())
 out = Path(__file__).resolve().parents[1] / "public/atlas"
@@ -323,11 +325,27 @@ for group in manifest["groups"]:
     assert hashlib.sha256(data).hexdigest() == group["sha256"]
     length = struct.unpack_from("<I", data, 12)[0]
     gltf = json.loads(data[20 : 20 + length])
+    binary = data[20 + length :]
     nodes, meshes = [], []
     for node in gltf["nodes"]:
         raw = node["name"]
         entry = anatomy(raw)
         if not entry:
+            continue
+        if raw == "Scapula.r.":
+            families[raw] = entry
+            payload = bytearray(binary[8:])
+            parts = scapula.partition(gltf, node, source / group["file"], payload)
+            for (part, mesh), region in zip(parts, scapula.REGIONS, strict=True):
+                _, name, latin, action, attachments, aliases = region
+                entries.append(dict(
+                    id=part["name"], layer=layer, aliases=aliases,
+                    **note(name, latin, action, attachments, raw),
+                ))
+                nodes.append({**part, "mesh": len(meshes)})
+                meshes.append(mesh)
+            gltf["buffers"][0]["byteLength"] = len(payload)
+            binary = struct.pack("<I4s", len(payload), b"BIN\0") + payload
             continue
         display_layer = (
             "cartilages"
@@ -342,7 +360,6 @@ for group in manifest["groups"]:
     gltf["scenes"] = [{"nodes": list(range(len(nodes)))}]
     content = json.dumps(gltf, separators=(",", ":")).encode()
     content += b" " * (-len(content) % 4)
-    binary = data[20 + length :]
     (out / (layer + ".glb")).write_bytes(
         struct.pack(
             "<4sIIII",
@@ -360,7 +377,7 @@ for group in manifest["groups"]:
             id=layer, name=layer_names[layer], color=group["color"], file=layer + ".glb"
         )
     )
-assert set(named) - {"Conoid_ligament", "Trapezoid_ligament"} <= {
+assert set(named) - {"Conoid_ligament", "Trapezoid_ligament", "Scapula"} <= {
     re.sub(r"\.r\.?(-[0-9a-f]+)?$", "", e["id"]) for e in entries
 }
 assert set(families) == {e["parent"] for e in entries if e["parent"]}

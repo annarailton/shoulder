@@ -181,7 +181,7 @@ async function start() {
             "Posterior deltoid": "spinal",
           }[e.name]
         : "";
-    return (e.name + " " + e.latin + " " + (synonyms || ""))
+    return [e.name, e.latin, e.aliases, synonyms].join(" ")
       .toLowerCase()
       .includes(query);
   }

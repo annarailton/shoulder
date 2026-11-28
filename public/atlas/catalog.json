@@ -471,13 +471,64 @@
       "parent": ""
     },
     {
-      "id": "Scapula.r.",
+      "id": "Scapula_remainder",
       "layer": "bones",
-      "name": "Scapula",
+      "aliases": "",
+      "name": "Remaining scapular surface",
       "latin": "Scapula",
-      "action": "Carries the shoulder socket and moves over the rib cage to orient the arm.",
+      "action": "Includes the blade, spine and borders outside the five labelled regions.",
       "attachments": "",
-      "parent": ""
+      "parent": "Scapula.r."
+    },
+    {
+      "id": "Scapula_acromion",
+      "layer": "bones",
+      "aliases": "",
+      "name": "Acromion",
+      "latin": "Acromion",
+      "action": "Forms the bony roof over the shoulder and meets the outer end of the clavicle.",
+      "attachments": "Attachment for the middle deltoid and trapezius.",
+      "parent": "Scapula.r."
+    },
+    {
+      "id": "Scapula_coracoid",
+      "layer": "bones",
+      "aliases": "",
+      "name": "Coracoid process",
+      "latin": "Processus coracoideus",
+      "action": "Projects forwards from the scapula and anchors muscles and ligaments that support the shoulder.",
+      "attachments": "The short head of biceps and coracobrachialis arise from its tip. Pectoralis minor attaches to its medial border and upper surface.",
+      "parent": "Scapula.r."
+    },
+    {
+      "id": "Scapula_glenoid",
+      "layer": "bones",
+      "aliases": "glenoid cavity shoulder socket",
+      "name": "Glenoid fossa",
+      "latin": "Cavitas glenoidalis",
+      "action": "Forms the shallow socket in which the head of the humerus moves.",
+      "attachments": "The glenoid labrum attaches around its rim.",
+      "parent": "Scapula.r."
+    },
+    {
+      "id": "Scapula_supraspinous",
+      "layer": "bones",
+      "aliases": "supraspinatus fossa",
+      "name": "Supraspinous fossa",
+      "latin": "Fossa supraspinata",
+      "action": "The hollow above the scapular spine provides an origin for supraspinatus.",
+      "attachments": "Supraspinatus arises from the medial part of this fossa.",
+      "parent": "Scapula.r."
+    },
+    {
+      "id": "Scapula_infraspinous",
+      "layer": "bones",
+      "aliases": "infraspinatus fossa",
+      "name": "Infraspinous fossa",
+      "latin": "Fossa infraspinata",
+      "action": "The broad hollow below the scapular spine provides an origin for infraspinatus.",
+      "attachments": "Infraspinatus arises from the medial part of this fossa.",
+      "parent": "Scapula.r."
     },
     {
       "id": "Sesamoid_bones_of_hand.r",
@@ -2383,6 +2434,13 @@
       "latin": "Musculus extensor carpi ulnaris",
       "action": "Straightens the wrist and draws the hand towards the little-finger side.",
       "attachments": "Lateral epicondyle and posterior ulna to the base of the fifth metacarpal.",
+      "parent": ""
+    },
+    "Scapula.r.": {
+      "name": "Scapula",
+      "latin": "Scapula",
+      "action": "Carries the shoulder socket and moves over the rib cage to orient the arm.",
+      "attachments": "",
       "parent": ""
     }
   },
