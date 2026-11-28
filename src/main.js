@@ -1,10 +1,9 @@
 import "./style.css";
 import { makeViewer } from "./viewer.js";
+import { createQuiz } from "./quiz.js";
 
 const $ = (selector) => document.querySelector(selector);
 const paths = {
-  layers: '<path d="m3 8 9-5 9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5"/>',
-  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/>',
   search: '<circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/>',
   eye: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.4"/>',
   off: '<path d="m3 3 18 18M10 6.2c7-1.4 12 5.8 12 5.8a18 18 0 0 1-3 3.4M6 7.6A17 17 0 0 0 2 12s3.5 6 10 6a13 13 0 0 0 4.1-.7"/>',
@@ -34,18 +33,22 @@ const esc = (value) =>
         c
       ],
   );
-const dialog = $("#sources");
-$("#credits").onclick = () => dialog.showModal();
-$("#dismiss").onclick = () => dialog.close();
-dialog.addEventListener("click", (e) => {
-  if (e.target === dialog) dialog.close();
-});
+for (const button of document.querySelectorAll('[aria-haspopup="dialog"]')) {
+  const dialog = document.getElementById(button.getAttribute("aria-controls"));
+  button.onclick = () => dialog.showModal();
+  dialog.querySelector("[data-dialog-close]").onclick = () => dialog.close();
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+}
 
-async function start() {
-  const response = await fetch("/atlas/catalog.json");
+async function start({ getHeaders }) {
+  const headers = await getHeaders();
+  const response = await fetch("/atlas/catalog.json", { headers });
   if (!response.ok) throw new Error("The anatomy catalogue could not load.");
   const catalog = await response.json();
-  $("#model-credit").textContent = catalog.credit;
+  $("#why-description").textContent = catalog.about.description;
+  $("#why-metal-work").textContent = catalog.about.metalWork;
   const items = new Map(
     catalog.entries.map((e) => [e.id, { ...e, ids: [e.id] }]),
   );
@@ -62,8 +65,9 @@ async function start() {
     });
   }
   const order = [
-    "muscles",
     "bones",
+    "muscles",
+    "metal-work",
     "cartilages",
     "joints-ligaments",
     "tendons-fascia",
@@ -75,12 +79,52 @@ async function start() {
       .filter((entry) => entry.layer === id)
       .map((entry) => entry.id),
   }));
+  const sorted = (a, b) =>
+    a.name.localeCompare(b.name, "en", { numeric: true });
+  const roots = [...items.values()].filter((e) => !e.parent).sort(sorted);
+  const muscleRoots = roots.filter((e) => e.layer === "muscles");
+  const muscleGroups = [
+    {
+      id: "muscles-chest",
+      name: "Chest",
+      names: ["Pectoralis major", "Pectoralis minor", "Serratus anterior", "Subclavius"],
+    },
+    {
+      id: "muscles-shoulder",
+      name: "Shoulder & upper back",
+      names: [
+        "Deltoid", "Infraspinatus", "Latissimus dorsi", "Levator scapulae",
+        "Rhomboid major", "Rhomboid minor", "Subscapularis", "Supraspinatus",
+        "Teres major", "Teres minor", "Trapezius",
+      ],
+    },
+    {
+      id: "muscles-upper-arm",
+      name: "Upper arm",
+      names: ["Anconeus", "Biceps brachii", "Brachialis", "Coracobrachialis", "Triceps brachii"],
+    },
+    { id: "muscles-forearm", name: "Forearm" },
+  ];
+  const groupByRoot = new Map();
+  for (const group of muscleGroups) {
+    group.roots = muscleRoots.filter((entry) =>
+      group.names ? group.names.includes(entry.name) : !groupByRoot.has(entry.id),
+    );
+    group.ids = group.roots.flatMap((entry) => entry.ids);
+    for (const entry of group.roots) groupByRoot.set(entry.id, group.id);
+  }
+  const visibilityGroups = new Map(
+    [...layers, ...muscleGroups].map((group) => [group.id, group]),
+  );
   const expanded = new Set(["muscles"]);
   const collapsedMatches = new Set();
   let selected = null;
   let hiddenOnly = false;
   let query = "";
   let view;
+  let quizMode = false;
+  const quiz = createQuiz(detail, getHeaders);
+  const canRecord = () => quizMode && selected && items.get(selected).layer !== "metal-work" && quiz.verdict === null;
   function drawer(open) {
     $("#library").classList.toggle("open", open);
     $("#drawer-open").setAttribute("aria-expanded", String(open));
@@ -92,10 +136,13 @@ async function start() {
     $("#drawer-open").focus();
   };
   function choose(id, fromList = false) {
+    quiz.reset();
     selected = id;
-    if (id && !fromList) {
+    if (id && !fromList && !quizMode) {
       const entry = items.get(id);
       expanded.add(entry.layer);
+      const group = groupByRoot.get(entry.parent || id);
+      if (group) expanded.add(group);
       if (entry.parent) expanded.add(entry.parent);
     }
     if (id && matchMedia("(max-width:720px)").matches) drawer(false);
@@ -113,7 +160,7 @@ async function start() {
       for (const b of document.querySelectorAll("[data-view]"))
         b.setAttribute("aria-pressed", String(b.dataset.view === name));
     },
-  });
+  }, headers);
   function allHidden(ids) {
     return ids.every((id) => view.hidden.has(id));
   }
@@ -124,15 +171,34 @@ async function start() {
   }
   function detail() {
     const panel = $("#detail");
-    panel.hidden = !selected;
+    panel.hidden = !selected && !quizMode;
     if (!selected) {
-      panel.replaceChildren();
+      panel.textContent = quizMode ? "Select a structure to identify." : "";
       return;
     }
     const entry = items.get(selected);
     const layer = layers.find((l) => l.id === entry.layer);
     const isHidden = allHidden(entry.ids);
+    if (quizMode && quiz.verdict === null) {
+      const canGrade = entry.layer !== "metal-work";
+      const recording = quiz.phase === "recording";
+      const busy = quiz.phase === "grading" || quiz.phase === "requesting";
+      panel.innerHTML =
+        '<p role="status">' + esc(quiz.message || (canGrade
+          ? "Hold Space to name the highlighted structure."
+          : "Select an anatomical structure to record an answer.")) + '</p>' +
+        '<div class="detail-tools">' +
+        (canGrade ? '<button class="primary" data-action="record" aria-keyshortcuts="Space" ' +
+          (busy ? "disabled" : "") + '>' + (recording ? "Stop and submit" : "Record answer") + '</button>' : "") +
+        '<button data-action="visibility" aria-keyshortcuts="H">' + icon(isHidden ? "eye" : "off") +
+        (isHidden ? "Restore" : "Hide") + '</button></div>';
+      return;
+    }
     panel.innerHTML =
+      (quizMode ? '<p class="quiz-verdict" role="status">' +
+        (quiz.verdict.matches ? '<span aria-hidden="true">✅</span> Correct' : '<span aria-hidden="true">❌</span> Incorrect') +
+        '</p><p class="quiz-transcript"><strong>You said</strong> ' +
+        (quiz.verdict.transcript ? '“' + esc(quiz.verdict.transcript) + '”' : 'No speech detected.') + '</p>' : "") +
       '<div class="detail-category"><i class="swatch" style="background:' +
       layer.color +
       '"></i>' +
@@ -143,9 +209,8 @@ async function start() {
       "</button>" +
       '<h2 class="structure-title">' +
       esc(entry.name) +
-      '</h2><p class="latin" lang="la">' +
-      esc(entry.latin) +
-      "</p>" +
+      "</h2>" +
+      (entry.latin ? '<p class="latin" lang="la">' + esc(entry.latin) + "</p>" : "") +
       '<p class="detail-copy"><strong>Function</strong>' +
       esc(entry.action) +
       "</p>" +
@@ -154,7 +219,9 @@ async function start() {
           esc(entry.attachments) +
           "</p>"
         : "") +
-      '<div class="detail-tools"><button class="primary" data-action="visibility">' +
+      '<div class="detail-tools"><button class="primary" data-action="visibility" aria-keyshortcuts="H" title="' +
+      (isHidden ? "Restore (H)" : "Hide (H)") +
+      '">' +
       icon(isHidden ? "eye" : "off") +
       (isHidden ? "Restore" : "Hide") +
       "</button>" +
@@ -166,14 +233,15 @@ async function start() {
   }
   $("#detail").onclick = (e) => {
     const action = e.target.closest("button")?.dataset.action;
+    if (action === "record" && canRecord()) {
+      if (quiz.phase === "recording") quiz.submit("button");
+      else quiz.record(selected, "button");
+    }
     if (action === "close") choose(null);
     if (action === "visibility") visibility(items.get(selected).ids);
     if (action === "frame")
       view.frame(items.get(selected).ids.filter((i) => !view.hidden.has(i)));
   };
-  const sorted = (a, b) =>
-    a.name.localeCompare(b.name, "en", { numeric: true });
-  const roots = [...items.values()].filter((e) => !e.parent).sort(sorted);
   function matches(e) {
     const synonyms =
       e.parent === "deltoid"
@@ -199,7 +267,7 @@ async function start() {
   function eyeButton(entry, group = false) {
     const allOff = allHidden(entry.ids);
     const partial = !allOff && entry.ids.some((id) => view.hidden.has(id));
-    const restore = allOff || (group && hiddenOnly);
+    const restore = allOff || (group && hiddenOnly && !quizMode);
     const name = group ? "all " + entry.name.toLowerCase() : entry.name;
     const label = esc((restore ? "Restore " : "Hide ") + name);
     const style = partial ? "eye mixed" : "eye";
@@ -242,58 +310,85 @@ async function start() {
   function isOpen(id) {
     return query || hiddenOnly ? !collapsedMatches.has(id) : expanded.has(id);
   }
+  function structureRows(entries, groupMatches = false) {
+    let count = 0,
+      rows = "";
+    for (const e of entries) {
+      const rootMatches = groupMatches || matches(e);
+      if (e.family) {
+        const children = e.children
+          .map((id) => items.get(id))
+          .filter(
+            (c) =>
+              (!hiddenOnly || view.hidden.has(c.id)) &&
+              (rootMatches || matches(c)),
+          )
+          .sort(sorted);
+        const ownSurfaceMatches =
+          e.ids.includes(e.id) && rootMatches &&
+          (!hiddenOnly || view.hidden.has(e.id));
+        if (!children.length && !ownSurfaceMatches) continue;
+        count += children.length + Number(ownSurfaceMatches);
+        const opened = isOpen(e.id);
+        rows += row(e, false, opened);
+        if (opened) rows += children.map((c) => row(c, true)).join("");
+      } else if ((!hiddenOnly || view.hidden.has(e.id)) && rootMatches) {
+        count++;
+        rows += row(e, false);
+      }
+    }
+    return { count, rows };
+  }
+  function section(group, { count, rows }) {
+    if (!count) return "";
+    const opened = isOpen(group.id);
+    return (
+      '<div class="layer"><div class="layer-header"><button class="layer-head" data-branch="' +
+      group.id +
+      '" aria-expanded="' +
+      opened +
+      '">' +
+      chevron(opened) +
+      (group.color
+        ? '<i class="swatch" style="background:' + group.color + '"></i>'
+        : "") +
+      esc(group.name) +
+      "</button>" +
+      eyeButton(group, true) +
+      '<span class="qty">' +
+      count +
+      "</span></div>" +
+      (opened ? rows : "") +
+      "</div>"
+    );
+  }
   function tree() {
     const treeNode = $("#tree");
     const focus = document.activeElement;
     const focusKey =
       treeNode.contains(focus) && Object.entries(focus.dataset)[0];
-    let markup = "";
-    for (const layer of layers) {
-      let count = 0,
-        rows = "";
-      for (const e of roots.filter((r) => r.layer === layer.id)) {
-        if (e.family) {
-          const children = e.children
-            .map((id) => items.get(id))
-            .filter(
-              (c) =>
-                (!hiddenOnly || view.hidden.has(c.id)) &&
-                (matches(e) || matches(c)),
-            )
-            .sort(sorted);
-          const ownSurfaceMatches = e.ids.includes(e.id) && matches(e) &&
-            (!hiddenOnly || view.hidden.has(e.id));
-          if (!children.length && !ownSurfaceMatches) continue;
-          count += children.length + Number(ownSurfaceMatches);
-          const opened = isOpen(e.id);
-          rows += row(e, false, opened);
-          if (opened) rows += children.map((c) => row(c, true)).join("");
-        } else if ((!hiddenOnly || view.hidden.has(e.id)) && matches(e)) {
-          count++;
-          rows += row(e, false);
-        }
-      }
-      if (!count) continue;
-      const opened = isOpen(layer.id);
-      markup +=
-        '<div class="layer"><div class="layer-header"><button class="layer-head" data-branch="' +
-        layer.id +
-        '" aria-expanded="' +
-        opened +
-        '">' +
-        chevron(opened) +
-        '<i class="swatch" style="background:' +
-        layer.color +
-        '"></i>' +
-        esc(layer.name) +
-        "</button>" +
-        eyeButton(layer, true) +
-        '<span class="qty">' +
-        count +
-        "</span></div>" +
-        (opened ? rows : "") +
-        "</div>";
-    }
+    const markup = layers
+      .map((layer) => {
+        if (quizMode) return '<div class="layer-header"><span class="layer-head"><i class="swatch" style="background:' +
+          layer.color + '"></i>' + esc(layer.name) + '</span>' + eyeButton(layer, true) + '</div>';
+        if (layer.id !== "muscles")
+          return section(
+            layer,
+            structureRows(roots.filter((entry) => entry.layer === layer.id)),
+          );
+        const groups = muscleGroups.map((group) => {
+          const result = structureRows(group.roots, matches(group));
+          return { count: result.count, rows: section(group, result) };
+        });
+        return section(layer, {
+          count: groups.reduce((sum, group) => sum + group.count, 0),
+          rows:
+            '<div class="muscle-groups">' +
+            groups.map((group) => group.rows).join("") +
+            "</div>",
+        });
+      })
+      .join("");
     treeNode.innerHTML =
       markup ||
       '<p class="empty">' +
@@ -325,8 +420,8 @@ async function start() {
     if (b.dataset.select) choose(b.dataset.select, true);
     if (b.dataset.toggle) visibility(items.get(b.dataset.toggle).ids);
     if (b.dataset.layerToggle) {
-      const layer = layers.find((layer) => layer.id === b.dataset.layerToggle);
-      visibility(layer.ids, hiddenOnly || allHidden(layer.ids));
+      const group = visibilityGroups.get(b.dataset.layerToggle);
+      visibility(group.ids, (!quizMode && hiddenOnly) || allHidden(group.ids));
     }
   };
   $("#search").oninput = (e) => {
@@ -345,21 +440,63 @@ async function start() {
     tree();
   };
   $("#zoom-in").onclick = () => view.zoom(0.8);
+  $("#quiz-toggle").hidden = false;
+  $("#quiz-toggle").onclick = () => {
+    quizMode = !quizMode;
+    $("#quiz-toggle").setAttribute("aria-pressed", String(quizMode));
+    for (const element of document.querySelectorAll(".search, .tabs, #total")) element.hidden = quizMode;
+    $("#library h2").textContent = quizMode ? "Layers" : "Structures";
+    choose(null);
+  };
   $("#zoom-out").onclick = () => view.zoom(1.25);
   $("#home").onclick = () => view.preset("home");
   for (const b of document.querySelectorAll("[data-view]"))
     b.onclick = () => view.preset(b.dataset.view);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !dialog.open) {
+    if ($("dialog[open]")) return;
+    if (e.code === "Space" && canRecord() && !e.ctrlKey && !e.metaKey && !e.altKey &&
+        !e.isComposing && !e.target.isContentEditable &&
+        !e.target.closest("input, textarea, select, a, button:not([data-action=record])")) {
+      e.preventDefault();
+      if (!e.repeat) quiz.record(selected, "keyboard");
+    }
+    if (e.key === "Escape") {
       if ($("#library").classList.contains("open")) drawer(false);
       else if (document.activeElement !== $("#search")) choose(null);
     }
+    if (
+      selected &&
+      e.key.toLowerCase() === "h" &&
+      !e.ctrlKey &&
+      !e.metaKey &&
+      !e.altKey &&
+      !e.isComposing &&
+      !e.repeat &&
+      !e.target.closest("input, textarea, select") &&
+      !e.target.isContentEditable
+    ) {
+      e.preventDefault();
+      visibility(items.get(selected).ids);
+    }
+  });
+  document.addEventListener("keyup", e => {
+    if (quizMode && e.code === "Space") quiz.submit("keyboard");
   });
   tree();
   $("#loading").hidden = true;
 }
-start().catch((error) => {
-  console.error(error);
-  $("#loading").textContent =
-    "Unable to load the 3D atlas. Check that WebGL is enabled, then reload.";
-});
+if (import.meta.env.DEV) {
+  $(".mast-actions").hidden = false;
+  $("main").hidden = false;
+  openAtlas({ getHeaders: async () => ({}) });
+} else {
+  import("./auth.js").then(({ authenticate }) => authenticate(openAtlas));
+}
+
+function openAtlas(connection) {
+  start(connection).catch((error) => {
+    console.error(error);
+    $("#loading").textContent =
+      "Unable to load the 3D atlas. Check your connection and WebGL, then reload.";
+  });
+}

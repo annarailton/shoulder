@@ -11,7 +11,7 @@ const directions = {
   full: [0.25, 0.04, 1],
 };
 
-export async function makeViewer(container, catalog, events) {
+export async function makeViewer(container, catalog, events, headers) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.setClearColor(0, 0);
@@ -41,20 +41,24 @@ export async function makeViewer(container, catalog, events) {
   const entries = new Map(catalog.entries.map((e) => [e.id, e]));
   const layers = new Map(catalog.layers.map((l) => [l.id, l]));
   const bounds = new Map();
-  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setRequestHeader(headers);
+  const files = new Set(catalog.layers.map((layer) => layer.file));
+  for (const entry of entries.values()) if (entry.file) files.add(entry.file);
   await Promise.all(
-    catalog.layers.map(async (layer) => {
-      const gltf = await loader.loadAsync("/atlas/" + layer.file);
+    [...files].map(async (file) => {
+      const gltf = await loader.loadAsync("/atlas/" + file);
       gltf.scene.traverse((object) => {
         if (!object.isMesh) return;
         const id = object.userData.name || object.name;
         const entry = entries.get(id);
         if (!entry) throw new Error("Unrecognised atlas mesh: " + id);
         object.userData.structure = id;
+        const displayLayer = layers.get(entry.layer);
         object.material = new THREE.MeshStandardMaterial({
-          color: layers.get(entry.layer).color,
-          roughness: 0.76,
-          metalness: 0,
+          color: entry.color ?? displayLayer.color,
+          vertexColors: object.geometry.hasAttribute("color"),
+          roughness: entry.roughness ?? displayLayer.roughness ?? 0.76,
+          metalness: entry.metalness ?? displayLayer.metalness ?? 0,
           side: THREE.DoubleSide,
         });
         meshes.set(id, object);
@@ -77,7 +81,7 @@ export async function makeViewer(container, catalog, events) {
       const mat = mesh.material;
       const entry = entries.get(id);
       const isSelected = selected.has(id);
-      mat.color.set(isSelected ? "#31a993" : layers.get(entry.layer).color);
+      mat.color.set(isSelected ? "#31a993" : (entry.color ?? layers.get(entry.layer).color));
       mat.emissive.set(isSelected ? 0x124c40 : 0);
       mat.emissiveIntensity = 0.35;
     }

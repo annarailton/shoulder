@@ -70,7 +70,7 @@ h2,
   padding: 0 26px;
   background: #fbfcf7;
 }
-.brand,
+.mast-actions,
 .text-button,
 .row,
 .chip,
@@ -82,21 +82,11 @@ h2,
   align-items: center;
 }
 .brand {
-  gap: 12px;
   font-size: 25px;
 }
-.brandmark {
-  display: grid;
-  place-items: center;
-  width: 33px;
-  height: 33px;
-  border-radius: 9px;
-  background: #254c3d;
-  color: #f3f6e9;
-}
-.brandmark svg {
-  width: 23px;
-  height: 23px;
+.mast-actions {
+  gap: 4px;
+  white-space: nowrap;
 }
 .text-button,
 .chip {
@@ -108,6 +98,38 @@ h2,
 }
 .text-button {
   color: var(--sub);
+}
+.sign-in-panel {
+  width: min(400px, calc(100% - 32px));
+  margin: 12vh auto;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-align: center;
+}
+.sign-in-panel h1 {
+  font: 500 30px Georgia, serif;
+  margin: 0 0 16px;
+}
+.sign-in-panel .text-button {
+  margin: auto;
+  background: var(--green);
+  color: white;
+}
+#sign-in-status:not(:empty) {
+  margin-top: 12px;
+}
+#quiz-toggle[aria-pressed="true"] {
+  background: #dfebdc;
+  color: var(--green);
+}
+.quiz-verdict {
+  font-weight: 700;
+}
+.quiz-transcript {
+  color: var(--sub);
+  overflow-wrap: anywhere;
+  margin-bottom: 8px;
 }
 main {
   display: grid;
@@ -229,6 +251,9 @@ aside {
 }
 .layer-header .qty {
   text-align: right;
+}
+.muscle-groups {
+  padding-left: 14px;
 }
 .swatch {
   display: inline-block;
@@ -496,10 +521,6 @@ dialog a {
   .brand {
     font-size: 21px;
   }
-  .brandmark {
-    width: 28px;
-    height: 28px;
-  }
   .text-button {
     font-size: 12px;
   }
@@ -570,6 +591,17 @@ dialog a {
   }
   .stage:has(#detail:not([hidden])) #viewport {
     bottom: 30%;
+  }
+}
+@media (max-width: 400px) {
+  .mast .brand {
+    font-size: 19px;
+  }
+  .mast .text-button {
+    padding-inline: 5px;
+  }
+  #credits svg {
+    display: none;
   }
 }
 @media (max-height: 630px) and (min-width: 721px) {

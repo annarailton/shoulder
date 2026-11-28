@@ -1,0 +1,21 @@
+{
+  "functions": {
+    "source": "functions",
+    "predeploy": ["npm run stage:atlas"]
+  },
+  "hosting": {
+    "site": "shoulder-atlas-railton",
+    "public": "dist",
+    "predeploy": ["npm run build"],
+    "ignore": ["**/.*", "**/node_modules/**", "atlas/**"],
+    "rewrites": [
+      {
+        "source": "{/atlas/**,/api/quiz/grade}",
+        "function": {
+          "functionId": "shoulderApi",
+          "region": "europe-west1"
+        }
+      }
+    ]
+  }
+}

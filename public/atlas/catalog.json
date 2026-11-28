@@ -1,4 +1,8 @@
 {
+  "about": {
+    "description": "I had an accident that broke the top of my humerus and I want to understand what is going on in my shoulder.",
+    "metalWork": "The \"Metal work and incision\" layer is the result of the operation I had to fix it."
+  },
   "layers": [
     {
       "id": "bones",
@@ -35,6 +39,14 @@
       "name": "Bursae & sheath",
       "color": "#8FB8A0",
       "file": "bursae.glb"
+    },
+    {
+      "id": "metal-work",
+      "name": "Metal work + incision",
+      "color": "#90A2AF",
+      "file": "metal-work.glb",
+      "metalness": 0.5,
+      "roughness": 0.35
     }
   ],
   "entries": [
@@ -2355,6 +2367,30 @@
       "action": "Allows the scapula and subscapularis to glide over serratus anterior.",
       "attachments": "",
       "parent": ""
+    },
+    {
+      "id": "Humeral_fixation_plate",
+      "layer": "metal-work",
+      "name": "Humeral plate and screws",
+      "latin": "",
+      "action": "The 90 mm three-hole PHILOS plate holds the upper humerus in position with T15 StarDrive (Torx) screws.",
+      "attachments": "The plate sits beneath the left deltoid. Six upper screws and three shaft screws approximate the positions visible in the X-rays.",
+      "parent": "",
+      "aliases": "metal work metalwork fixation hardware implant PHILOS 90 mm three-hole"
+    },
+    {
+      "id": "Deltopectoral_incision",
+      "layer": "metal-work",
+      "name": "Deltopectoral incision",
+      "latin": "",
+      "action": "An approximate trace of the skin incision. It starts near the groove between the deltoid and pectoralis major, then curves down over the anterior deltoid.",
+      "attachments": "",
+      "parent": "",
+      "aliases": "scar surgical approach skin incision",
+      "file": "incision.glb",
+      "color": "#63334c",
+      "metalness": 0,
+      "roughness": 0.85
     }
   ],
   "families": {
@@ -2442,6 +2478,5 @@
       "attachments": "",
       "parent": ""
     }
-  },
-  "credit": "\"Open3DModel - Upper limb - English labels\" by Open3D project, Jan Kooloos, RadboudUMC, Eungyeol Lee, LUMC et al, https://anatomytool.org/open3dmodel, license: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); geometry converted to compressed glTF without textures, by the 3D Anatomy project. Based on BodyParts3D and Z-Anatomy."
+  }
 }

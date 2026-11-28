@@ -381,10 +381,35 @@ assert set(named) - {"Conoid_ligament", "Trapezoid_ligament", "Scapula"} <= {
     re.sub(r"\.r\.?(-[0-9a-f]+)?$", "", e["id"]) for e in entries
 }
 assert set(families) == {e["parent"] for e in entries if e["parent"]}
+# The hand-modelled implant is a separate asset in the source bone's coordinates.
+layers.append(dict(id="metal-work", name="Metal work + incision", color="#90A2AF",
+                   file="metal-work.glb", metalness=0.5, roughness=0.35))
+entries.append(dict(
+    id="Humeral_fixation_plate", layer="metal-work",
+    **note("Humeral plate and screws", "",
+           "The 90 mm three-hole PHILOS plate holds the upper humerus in position with T15 StarDrive (Torx) screws.",
+           "The plate sits beneath the left deltoid. Six upper screws and three shaft screws "
+           "approximate the positions visible in the X-rays."),
+    aliases="metal work metalwork fixation hardware implant PHILOS 90 mm three-hole",
+))
+entries.append(dict(
+    id="Deltopectoral_incision", layer="metal-work",
+    **note("Deltopectoral incision", "",
+           "An approximate trace of the skin incision. It starts near the groove "
+           "between the deltoid and pectoralis major, then curves down over the anterior deltoid."),
+    aliases="scar surgical approach skin incision", file="incision.glb",
+    color="#63334c", metalness=0, roughness=0.85,
+))
 (out / "catalog.json").write_text(
     json.dumps(
         dict(
-            layers=layers, entries=entries, families=families, credit=manifest["credit"]
+            about=dict(
+                description="I had an accident that broke the top of my humerus and "
+                            "I want to understand what is going on in my shoulder.",
+                metalWork='The "Metal work and incision" layer is the result of the '
+                          'operation I had to fix it.',
+            ),
+            layers=layers, entries=entries, families=families,
         ),
         ensure_ascii=False,
         indent=2,
