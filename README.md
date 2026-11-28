@@ -15,3 +15,23 @@ The six adapted GLB scenes under `public/atlas/` are licensed under [CC BY-SA 4.
 - [OpenStax Anatomy and Physiology 2e, upper-limb muscles](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs)
 
 To regenerate the atlas, download the source manifest above as `manifest.json` and the six GLBs it names for bones, cartilages, joints-ligaments, muscles, tendons-fascia and bursae into one directory. Run `python3 scripts/make_atlas.py /path/to/that/directory`. The script verifies source SHA-256 checksums before preparing the scenes.
+
+
+### Standalone Python grader
+
+The standalone Python script sends a recording to OpenAI for transcription, accepts an exact word match regardless of case or punctuation, and sends other nonempty answers to GPT-6 Luna through the Decisions API. On macOS, install `uv` with `brew install uv` if needed. `uv run` installs the dependencies declared in the script.
+
+Set `OPENAI_API_KEY` in the `.env` file at the repository root. The script loads this file automatically and uses the exported environment variable if the file has no key.
+
+```dotenv
+OPENAI_API_KEY=your-api-key
+```
+
+In QuickTime Player, choose **File → New Audio Recording**, say “Teres minor”, and save the recording as `Recording.m4a` on your Desktop. From the repository root, run:
+
+```zsh
+uv run scripts/grade_spoken_answer.py \
+  ~/Desktop/Recording.m4a "Teres minor" --show-transcript
+```
+
+Pass the recording path first and the expected anatomical name second. The script prints a JSON object with a boolean `matches`, the `transcript`, and API usage under `usage.transcription` and `usage.decisions`. Transcription usage can be reported in tokens or seconds. A usage entry is `null` when the API omits it or the call is skipped. The optional `--show-transcript` flag prints what it heard to stderr. API failures exit with a nonzero status.
