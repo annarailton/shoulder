@@ -358,7 +358,7 @@
       "layer": "bones",
       "name": "Rib 1",
       "latin": "Costa I",
-      "action": "Forms part of the right chest wall and moves with breathing.",
+      "action": "Forms part of the chest wall and moves with breathing.",
       "attachments": "",
       "parent": ""
     },
@@ -367,7 +367,7 @@
       "layer": "bones",
       "name": "Rib 2",
       "latin": "Costa II",
-      "action": "Forms part of the right chest wall and moves with breathing.",
+      "action": "Forms part of the chest wall and moves with breathing.",
       "attachments": "",
       "parent": ""
     },
@@ -376,7 +376,7 @@
       "layer": "bones",
       "name": "Rib 3",
       "latin": "Costa III",
-      "action": "Forms part of the right chest wall and moves with breathing.",
+      "action": "Forms part of the chest wall and moves with breathing.",
       "attachments": "",
       "parent": ""
     },
@@ -385,7 +385,7 @@
       "layer": "bones",
       "name": "Rib 4",
       "latin": "Costa IV",
-      "action": "Forms part of the right chest wall and moves with breathing.",
+      "action": "Forms part of the chest wall and moves with breathing.",
       "attachments": "",
       "parent": ""
     },
@@ -394,7 +394,7 @@
       "layer": "bones",
       "name": "Rib 5",
       "latin": "Costa V",
-      "action": "Forms part of the right chest wall and moves with breathing.",
+      "action": "Forms part of the chest wall and moves with breathing.",
       "attachments": "",
       "parent": ""
     },
@@ -403,7 +403,7 @@
       "layer": "bones",
       "name": "Rib 6",
       "latin": "Costa VI",
-      "action": "Forms part of the right chest wall and moves with breathing.",
+      "action": "Forms part of the chest wall and moves with breathing.",
       "attachments": "",
       "parent": ""
     },
@@ -412,7 +412,7 @@
       "layer": "bones",
       "name": "Rib 7",
       "latin": "Costa VII",
-      "action": "Forms part of the right chest wall and moves with breathing.",
+      "action": "Forms part of the chest wall and moves with breathing.",
       "attachments": "",
       "parent": ""
     },
@@ -421,7 +421,7 @@
       "layer": "bones",
       "name": "Rib 8",
       "latin": "Costa VIII",
-      "action": "Forms part of the right chest wall and moves with breathing.",
+      "action": "Forms part of the chest wall and moves with breathing.",
       "attachments": "",
       "parent": ""
     },
@@ -430,7 +430,7 @@
       "layer": "bones",
       "name": "Rib 9",
       "latin": "Costa IX",
-      "action": "Forms part of the right chest wall and moves with breathing.",
+      "action": "Forms part of the chest wall and moves with breathing.",
       "attachments": "",
       "parent": ""
     },
@@ -439,7 +439,7 @@
       "layer": "bones",
       "name": "Rib 10",
       "latin": "Costa X",
-      "action": "Forms part of the right chest wall and moves with breathing.",
+      "action": "Forms part of the chest wall and moves with breathing.",
       "attachments": "",
       "parent": ""
     },
@@ -448,7 +448,7 @@
       "layer": "bones",
       "name": "Rib 11",
       "latin": "Costa XI",
-      "action": "Forms part of the right chest wall and moves with breathing.",
+      "action": "Forms part of the chest wall and moves with breathing.",
       "attachments": "",
       "parent": ""
     },
@@ -457,7 +457,7 @@
       "layer": "bones",
       "name": "Rib 12",
       "latin": "Costa XII",
-      "action": "Forms part of the right chest wall and moves with breathing.",
+      "action": "Forms part of the chest wall and moves with breathing.",
       "attachments": "",
       "parent": ""
     },

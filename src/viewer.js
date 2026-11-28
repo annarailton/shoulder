@@ -4,11 +4,11 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
 const directions = {
-  home: [-0.5, 0.09, 1],
+  home: [0.5, 0.09, 1],
   front: [0, 0, 1],
   back: [0, 0, -1],
-  side: [-1, 0, 0],
-  full: [-0.25, 0.04, 1],
+  side: [1, 0, 0],
+  full: [0.25, 0.04, 1],
 };
 
 export async function makeViewer(container, catalog, events) {
@@ -19,7 +19,7 @@ export async function makeViewer(container, catalog, events) {
   const canvas = renderer.domElement;
   canvas.setAttribute(
     "aria-label",
-    "Right upper limb model. Select a structure here or in the structure list.",
+    "Left upper limb model. Select a structure here or in the structure list.",
   );
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.003, 10);
@@ -30,10 +30,13 @@ export async function makeViewer(container, catalog, events) {
   controls.zoomSpeed = 0.85;
   const sky = new THREE.HemisphereLight(0xfffcf0, 0xb2aa96, 1.45);
   const key = new THREE.DirectionalLight(0xfff4e8, 1.65);
-  key.position.set(-1, 1.6, 2);
+  key.position.set(1, 1.6, 2);
   const rim = new THREE.DirectionalLight(0xf1f7ff, 0.95);
-  rim.position.set(1, 1, -2);
-  scene.add(sky, key, rim);
+  rim.position.set(-1, 1, -2);
+  const anatomy = new THREE.Group();
+  // Reflect the source along the left–right axis to show the other limb.
+  anatomy.scale.x = -1;
+  scene.add(sky, key, rim, anatomy);
   const meshes = new Map();
   const entries = new Map(catalog.entries.map((e) => [e.id, e]));
   const layers = new Map(catalog.layers.map((l) => [l.id, l]));
@@ -56,7 +59,7 @@ export async function makeViewer(container, catalog, events) {
         });
         meshes.set(id, object);
       });
-      scene.add(gltf.scene);
+      anatomy.add(gltf.scene);
     }),
   );
   if (meshes.size !== entries.size) throw new Error("Incomplete geometry.");
@@ -109,7 +112,7 @@ export async function makeViewer(container, catalog, events) {
     const full = name === "full";
     const target = full
       ? new THREE.Vector3(0, 0.44, 0)
-      : new THREE.Vector3(0.025, 0.59, -0.005);
+      : new THREE.Vector3(-0.025, 0.59, -0.005);
     const height = Math.max(full ? 1.02 : 0.6, 0.47 / camera.aspect);
     place(target, new THREE.Vector3(...directions[name]), height);
     presetChange = false;

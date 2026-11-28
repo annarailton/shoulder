@@ -104,7 +104,7 @@ async function start() {
     home: "Anterior oblique view",
     front: "Anterior view",
     back: "Posterior view",
-    side: "Right lateral view",
+    side: "Left lateral view",
     full: "Full limb view",
     custom: "Free view",
   };

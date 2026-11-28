@@ -198,7 +198,7 @@ def anatomy(raw):
         return note(
             f"Rib {n}",
             "Costa " + roman[n - 1],
-            "Forms part of the right chest wall and moves with breathing.",
+            "Forms part of the chest wall and moves with breathing.",
         )
     if match := re.search(r"(?:vertebra|Atlas|Axis)__(C|T)(\d+)", key):
         level, n = match[1], int(match[2])
